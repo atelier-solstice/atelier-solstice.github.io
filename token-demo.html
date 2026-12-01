@@ -164,7 +164,7 @@
       </div>
     </div>
     <div class="header-actions">
-      <span class="badge-ed" id="edBadge">Free Discovery Edition</span>
+      <span class="badge-ed" id="edBadge">Free Discovery Edition v1.1</span>
       <button class="pill-btn active" id="btnEn" onclick="setLang('en')">EN</button>
       <button class="pill-btn" id="btnFr" onclick="setLang('fr')">FR</button>
     </div>
@@ -251,6 +251,7 @@
         <div class="tabs">
           <button class="pill-btn active" id="tabToken" onclick="setView('token')" data-k="v_token">VTT Token (Transparent PNG)</button>
           <button class="pill-btn" id="tabSheet1" onclick="setView('sheet1')" data-k="v_sheet1">24× 1-Inch Token Sheet</button>
+          <button class="pill-btn" id="tabMinis" onclick="setView('minis')" data-k="v_minis">NEW: 2D Paper Minis (Standees)</button>
           <button class="pill-btn" id="tabTents" onclick="setView('tents')" data-k="v_tents">6× Folded Initiative Tents</button>
           <button class="pill-btn" id="tabCard" onclick="setView('card')" data-k="v_card">Item / Monster Card + QR</button>
         </div>
@@ -262,7 +263,7 @@
         <div class="export-bar">
           <button class="btn btn-primary" onclick="downloadCurrent()" data-k="b_dl">Download Current 300 DPI PNG</button>
           <button class="btn" onclick="downloadVTT()" data-k="b_vtt">Export Transparent VTT Token</button>
-          <button class="btn" onclick="downloadSheet('sheet1')" data-k="b_sh1">Export 24× 1-Inch Sheet</button>
+          <button class="btn" onclick="downloadSheet('minis')" data-k="b_minis">Export Paper Minis Sheet</button>
           <button class="btn" onclick="printSheet()" data-k="b_prn">Print Current Sheet</button>
         </div>
 
@@ -506,8 +507,8 @@
 
     const I18N = {
       en: {
-        hdrSub: "Atelier Solstice · 300 DPI Offline VTT Tokens, 1-Inch Sheets, Initiative Tents & Item Cards",
-        edBadge: "Free Discovery Edition",
+        hdrSub: "Atelier Solstice · 300 DPI Offline VTT Tokens, 1-Inch Sheets, 2D Paper Minis, Initiative Tents & Cards",
+        edBadge: "Free Discovery Edition v1.1",
         sec1: "1. Character Portrait (8 Painted + Custom Upload)",
         l_upload: "+ Upload Your Own Portrait (PNG / JPG)",
         l_zoom: "Zoom",
@@ -520,24 +521,25 @@
         l_lore: "Card Lore / GM Quick Notes",
         l_qr: "Secret Card QR Clue (Optional)",
         l_paper: "Print Sheet Format",
-        sec4: "4. Encounter Sheet Roster (Tokens & Tents)",
+        sec4: "4. Encounter Sheet Roster (Tokens, Minis & Tents)",
         b_add: "+ Add Current to Sheet",
         b_preset: "Load 6-Unit Encounter",
         b_clear: "Clear",
         v_token: "VTT Token (Transparent PNG)",
         v_sheet1: "24× 1-Inch Token Sheet",
+        v_minis: "NEW: 2D Paper Minis (Standees)",
         v_tents: "6× Folded Initiative Tents",
         v_card: "Item / Monster Card + QR",
         b_dl: "Download Current 300 DPI PNG",
         b_vtt: "Export Transparent VTT Token",
-        b_sh1: "Export 24× 1-Inch Sheet",
+        b_minis: "Export Paper Minis Sheet",
         b_prn: "Print Current Sheet",
-        demoText: "<strong>Free Discovery Edition</strong> — 3 painted portraits + custom portrait upload unlocked (light watermark). Unlock all 8 portraits & clean 300 DPI exports in the Complete GM Edition!",
+        demoText: "<strong>Free Discovery Edition v1.1</strong> — 3 painted portraits + custom portrait upload + NEW Foldable 2D Paper Minis unlocked (light watermark). Unlock all 8 portraits & clean 300 DPI exports in the Complete GM Edition!",
         demoCta: "Get Complete GM Edition →",
       },
       fr: {
-        hdrSub: "Atelier Solstice · Pions VTT 300 DPI Hors-Ligne, Planches 1 Pouce, Chevalets d'Initiative & Cartes",
-        edBadge: "Édition Découverte Gratuite",
+        hdrSub: "Atelier Solstice · Pions VTT 300 DPI, Planches 1 Pouce, Figurines Papier 2D, Chevalets & Cartes",
+        edBadge: "Édition Découverte Gratuite v1.1",
         sec1: "1. Portrait (8 Peints + Import Perso)",
         l_upload: "+ Importer Votre Portrait (PNG / JPG)",
         l_zoom: "Zoom",
@@ -550,19 +552,20 @@
         l_lore: "Texte Carte / Notes Rapides MJ",
         l_qr: "Indice QR Secret sur Carte (Optionnel)",
         l_paper: "Format Planche d'Impression",
-        sec4: "4. Escouade de Rencontre (Planches & Chevalets)",
+        sec4: "4. Escouade de Rencontre (Pions, Figurines & Chevalets)",
         b_add: "+ Ajouter à la Planche",
         b_preset: "Charger 6 Unités",
         b_clear: "Vider",
         v_token: "Pion VTT (PNG Transparent)",
         v_sheet1: "Planche 24 Pions 1 Pouce",
+        v_minis: "NOUVEAU : Figurines Papier 2D",
         v_tents: "6 Chevalets d'Initiative",
         v_card: "Carte Objet / Monstre + QR",
         b_dl: "Télécharger PNG 300 DPI Actuel",
         b_vtt: "Exporter Pion VTT Transparent",
-        b_sh1: "Exporter Planche 24 Pions",
+        b_minis: "Exporter Planche Figurines 2D",
         b_prn: "Imprimer la Planche",
-        demoText: "<strong>Édition Découverte Gratuite</strong> — 3 portraits peints + import perso débloqués (filigrane discret). Débloquez les 8 portraits et les exports 300 DPI vierges dans l'Édition Maître du Jeu !",
+        demoText: "<strong>Édition Découverte Gratuite v1.1</strong> — 3 portraits peints + import perso + NOUVEAU mode Figurines Papier 2D débloqués (filigrane discret). Débloquez les 8 portraits et exports vierges dans l'Édition Maître du Jeu !",
         demoCta: "Obtenir l'Édition Complète →",
       },
     };
@@ -663,7 +666,7 @@
       const st = readState();
       roster.push(st);
       renderRosterChips();
-      if (view === "sheet1" || view === "tents") render();
+      if (view === "sheet1" || view === "tents" || view === "minis") render();
     }
 
     function loadPartyPreset() {
@@ -733,8 +736,8 @@
 
     function setView(v) {
       view = v;
-      ["tabToken", "tabSheet1", "tabTents", "tabCard"].forEach(id => document.getElementById(id).classList.remove("active"));
-      const map = { token: "tabToken", sheet1: "tabSheet1", tents: "tabTents", card: "tabCard" };
+      ["tabToken", "tabSheet1", "tabMinis", "tabTents", "tabCard"].forEach(id => document.getElementById(id).classList.remove("active"));
+      const map = { token: "tabToken", sheet1: "tabSheet1", minis: "tabMinis", tents: "tabTents", card: "tabCard" };
       document.getElementById(map[v]).classList.add("active");
       render();
     }
@@ -1028,6 +1031,238 @@
       c.fillText("Atelier Solstice · Solstice Tabletop Token & Initiative Studio · 24× 1-Inch + 3× 2-Inch Tokens (300 DPI)", W / 2, H - 70);
     }
 
+    function drawStandeeUnit(c, x, y, w, bodyH, tabH, u, tagLabel, isBoss) {
+      const fr = getFrame(u.frameId);
+      const img = u.customImg || loadedImgs[u.portraitId];
+      const totalH = tabH * 2 + bodyH * 2;
+      const foldY = y + tabH + bodyH;
+
+      // Helper to paint one face (front or back) inside [0, 0, w, bodyH]
+      function paintFace(isBack) {
+        // Dark obsidian card base
+        c.fillStyle = isBack ? "#10182d" : "#0b1122";
+        c.fillRect(0, 0, w, bodyH);
+
+        // Ornate arched portrait window
+        const pad = Math.round(w * 0.065);
+        const pw = w - pad * 2;
+        const ph = bodyH - Math.round(bodyH * 0.24) - pad;
+        const archR = pw / 2;
+
+        c.save();
+        c.beginPath();
+        c.moveTo(pad, pad + ph);
+        c.lineTo(pad, pad + archR * 0.65);
+        c.quadraticCurveTo(pad, pad, pad + pw / 2, pad);
+        c.quadraticCurveTo(pad + pw, pad, pad + pw, pad + archR * 0.65);
+        c.lineTo(pad + pw, pad + ph);
+        c.closePath();
+        c.clip();
+
+        if (img) {
+          const s = Math.max(pw / img.width, ph / img.height) * u.zoom;
+          const dw = img.width * s;
+          const dh = img.height * s;
+          c.drawImage(img, pad + pw / 2 - dw / 2 + u.panX * pw, pad + ph / 2 - dh / 2 + u.panY * ph, dw, dh);
+        }
+        if (isBack) {
+          c.fillStyle = "rgba(8, 14, 30, 0.36)";
+          c.fillRect(pad, pad, pw, ph);
+        }
+        c.restore();
+
+        // Ornate metallic arch stroke
+        c.save();
+        c.beginPath();
+        c.moveTo(pad, pad + ph);
+        c.lineTo(pad, pad + archR * 0.65);
+        c.quadraticCurveTo(pad, pad, pad + pw / 2, pad);
+        c.quadraticCurveTo(pad + pw, pad, pad + pw, pad + archR * 0.65);
+        c.lineTo(pad + pw, pad + ph);
+        c.closePath();
+        c.strokeStyle = fr.c2;
+        c.lineWidth = Math.max(5, Math.round(w * 0.025));
+        c.stroke();
+        c.strokeStyle = fr.c1;
+        c.lineWidth = Math.max(2, Math.round(w * 0.008));
+        c.stroke();
+        c.restore();
+
+        // Top keystone gem
+        const gr = Math.max(9, Math.round(w * 0.045));
+        c.beginPath();
+        c.arc(w / 2, pad + 2, gr, 0, Math.PI * 2);
+        c.fillStyle = fr.gem;
+        c.fill();
+        c.lineWidth = 2.5;
+        c.strokeStyle = fr.c1;
+        c.stroke();
+
+        // Bottom nameplate bar
+        const nbY = pad + ph + 10;
+        const nbH = bodyH - nbY - 10;
+        c.fillStyle = "#162447";
+        c.fillRect(pad, nbY, pw, nbH);
+        c.strokeStyle = fr.c2;
+        c.lineWidth = 3;
+        c.strokeRect(pad, nbY, pw, nbH);
+
+        // Character name + AC/HP on back
+        const displayName = isBack
+          ? `${tagLabel} · AC ${u.ac} / HP ${u.hp}`
+          : (u.name.length > (isBoss ? 22 : 14) ? u.name.slice(0, isBoss ? 21 : 13) + "…" : u.name);
+        let fs = Math.round(w * (isBoss ? 0.058 : 0.095));
+        c.font = `700 ${fs}px Georgia, serif`;
+        while (c.measureText(displayName).width > pw * 0.9 && fs > 12) {
+          fs -= 1;
+          c.font = `700 ${fs}px Georgia, serif`;
+        }
+        c.fillStyle = isBack ? fr.c1 : "#f9f1dc";
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.fillText(displayName, w / 2, nbY + nbH * 0.52);
+
+        // Corner ID badge
+        if (tagLabel) {
+          const br = Math.round(w * (isBoss ? 0.08 : 0.11));
+          const bx = w - pad - br * 0.85;
+          const by = pad + br * 0.95;
+          c.beginPath();
+          c.arc(bx, by, br, 0, Math.PI * 2);
+          c.fillStyle = isBoss ? "#8f1d24" : "#18274d";
+          c.fill();
+          c.lineWidth = 2.5;
+          c.strokeStyle = fr.c1;
+          c.stroke();
+          c.fillStyle = "#fff8eb";
+          c.font = `800 ${Math.round(br * 0.85)}px "Segoe UI", sans-serif`;
+          c.textAlign = "center";
+          c.textBaseline = "middle";
+          c.fillText(tagLabel, bx, by + 1);
+        }
+
+        if (IS_DEMO) {
+          c.save();
+          c.translate(w / 2, bodyH / 2);
+          c.rotate(-0.38);
+          c.font = `700 ${Math.round(w * 0.11)}px Georgia, serif`;
+          c.fillStyle = "rgba(255,244,214,0.26)";
+          c.textAlign = "center";
+          c.textBaseline = "middle";
+          c.fillText("SOLSTICE DEMO", 0, 0);
+          c.restore();
+        }
+      }
+
+      // TOP GLUE/FOLD BASE TAB
+      c.fillStyle = "#182138";
+      c.fillRect(x, y, w, tabH);
+      c.fillStyle = "#9aa8c7";
+      c.font = `700 ${Math.round(w * (isBoss ? 0.042 : 0.068))}px "Segoe UI", sans-serif`;
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillText(isBoss ? "FOLD & GLUE 2-INCH BASE" : "FOLD / GLUE BASE", x + w / 2, y + tabH / 2);
+
+      // TOP HALF (BACK FACE — UPSIDE DOWN 180 DEG!)
+      c.save();
+      c.translate(x + w, y + tabH + bodyH);
+      c.rotate(Math.PI);
+      paintFace(true);
+      c.restore();
+
+      // BOTTOM HALF (FRONT FACE — RIGHT-SIDE UP!)
+      c.save();
+      c.translate(x, foldY);
+      paintFace(false);
+      c.restore();
+
+      // BOTTOM GLUE/FOLD BASE TAB
+      c.fillStyle = "#182138";
+      c.fillRect(x, foldY + bodyH, w, tabH);
+      c.fillStyle = fr.c1;
+      c.font = `700 ${Math.round(w * (isBoss ? 0.045 : 0.072))}px "Segoe UI", sans-serif`;
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillText(`${tagLabel} · ${isBoss ? "2-INCH BOSS BASE" : "1-INCH BASE"}`, x + w / 2, foldY + bodyH + tabH / 2);
+
+      // OUTER CUT BORDER
+      c.strokeStyle = "#8a96b0";
+      c.lineWidth = 2.5;
+      c.strokeRect(x, y, w, totalH);
+
+      // 3 HORIZONTAL GOLD FOLD LINES (top base, center peak, bottom base)
+      c.save();
+      c.setLineDash([10, 8]);
+      c.strokeStyle = "#e6b85c";
+      c.lineWidth = 3.5;
+      [y + tabH, foldY, foldY + bodyH].forEach(fy => {
+        c.beginPath();
+        c.moveTo(x, fy);
+        c.lineTo(x + w, fy);
+        c.stroke();
+      });
+      c.restore();
+    }
+
+    function renderPaperMinisCanvas(targetCanvas, st) {
+      const isA4 = st.paper === "a4";
+      const W = isA4 ? 2480 : 2550;
+      const H = isA4 ? 3508 : 3300;
+      targetCanvas.width = W;
+      targetCanvas.height = H;
+      const c = targetCanvas.getContext("2d");
+      c.fillStyle = "#ffffff";
+      c.fillRect(0, 0, W, H);
+
+      // Header
+      c.fillStyle = "#1a233b";
+      c.font = "700 42px Georgia, serif";
+      c.textAlign = "left";
+      c.fillText("ATELIER SOLSTICE · FOLDABLE 2D PAPER MINIS / STANDEES (300 DPI)", 110, 100);
+      c.fillStyle = "#6b7794";
+      c.font = "400 26px 'Segoe UI', sans-serif";
+      c.fillText(lang === "fr"
+        ? "Imprimez à 100 % sur papier épais (160–250 g), découpez, pliez sur les pointillés dorés et collez les rabats (10× 1 pouce + 1× Boss 2 pouces)"
+        : "Print at 100% on cardstock, cut solid lines, fold dashed gold lines & glue base tabs (10× 1-Inch Minis + 1× 2-Inch Boss Standee)", 110, 144);
+
+      const units = roster.length ? roster : [st];
+      const miniW = 300;   // Exact 1.0 inch at 300 DPI
+      const bossW = 600;   // Exact 2.0 inches at 300 DPI
+      const bodyH = 470;
+      const tabH = 140;
+      const unitH = bodyH * 2 + tabH * 2; // 1220 px
+
+      // Row 1: 6x 1-Inch Paper Minis
+      const gap1 = 76;
+      const row1W = 6 * miniW + 5 * gap1;
+      const startX1 = (W - row1W) / 2;
+      const startY1 = 195;
+      for (let i = 0; i < 6; i++) {
+        const u = units[i % units.length];
+        drawStandeeUnit(c, startX1 + i * (miniW + gap1), startY1, miniW, bodyH, tabH, u, "#" + (i + 1), false);
+      }
+
+      // Row 2: 4x 1-Inch Paper Minis + 1x 2-Inch Large Boss Standee!
+      const startY2 = startY1 + unitH + 115;
+      const gap2 = 76;
+      const row2W = 4 * miniW + 3 * gap2 + 100 + bossW;
+      const startX2 = (W - row2W) / 2;
+      for (let i = 0; i < 4; i++) {
+        const u = units[(6 + i) % units.length];
+        drawStandeeUnit(c, startX2 + i * (miniW + gap2), startY2, miniW, bodyH, tabH, u, "#" + (i + 7), false);
+      }
+      // Boss unit: prefer dragon/boss from roster or last unit
+      const bossUnit = units.find(u => u.portraitId === "dragon" || (u.badge || "").toUpperCase().includes("BOSS")) || units[units.length - 1];
+      const bossX = startX2 + 4 * miniW + 3 * gap2 + 100;
+      drawStandeeUnit(c, bossX, startY2, bossW, bodyH, tabH, bossUnit, "BOSS", true);
+
+      // Footer
+      c.fillStyle = "#7a859e";
+      c.font = "400 24px 'Segoe UI', sans-serif";
+      c.textAlign = "center";
+      c.fillText("Atelier Solstice · Token & Initiative Studio v1.1 · Double-Sided Foldable Paper Minis (Front Art + Back AC/HP Stats · 300 DPI)", W / 2, H - 60);
+    }
+
     function renderTentsCanvas(targetCanvas, st) {
       const isA4 = st.paper === "a4";
       const W = isA4 ? 2480 : 2550;
@@ -1262,6 +1497,9 @@
       } else if (view === "sheet1") {
         renderTokenSheetCanvas(canvas, st);
         spec.textContent = "Output: 300 DPI Print Sheet (" + (st.paper === "a4" ? "A4" : "US Letter") + ") · 24× 1-Inch (25 mm) + 3× 2-Inch Boss Tokens";
+      } else if (view === "minis") {
+        renderPaperMinisCanvas(canvas, st);
+        spec.textContent = "Output: 300 DPI Print Sheet (" + (st.paper === "a4" ? "A4" : "US Letter") + ") · 10× 1-Inch + 1× 2-Inch Boss Foldable 2D Paper Minis (Front Art + Back AC/HP)";
       } else if (view === "tents") {
         renderTentsCanvas(canvas, st);
         spec.textContent = "Output: 300 DPI Print Sheet · 6× Folded GM Screen Initiative Tents (Player Front + Upside-Down GM Stats Back)";
@@ -1296,6 +1534,7 @@
       const st = readState();
       const off = document.createElement("canvas");
       if (kind === "sheet1") renderTokenSheetCanvas(off, st);
+      else if (kind === "minis") renderPaperMinisCanvas(off, st);
       else renderTentsCanvas(off, st);
       saveCanvas(off, `solstice-${kind}-${st.paper}.png`);
     }
