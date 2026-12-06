@@ -160,7 +160,7 @@
       </div>
     </div>
     <div class="header-actions">
-      <span class="badge-ed" id="edBadge">Free Discovery Edition v1.1</span>
+      <span class="badge-ed" id="edBadge">Free Discovery Edition v1.2</span>
       <button class="pill-btn active" id="btnEn" onclick="setLang('en')">EN</button>
       <button class="pill-btn" id="btnFr" onclick="setLang('fr')">FR</button>
     </div>
@@ -181,7 +181,24 @@
         <button class="mini-btn" onclick="clearStamps()" data-k="b_clear">Clear Map</button>
       </div>
 
-      <div class="sec-title" data-k="sec3">3. Tactical Grid &amp; Paper</div>
+      <div class="sec-title" data-k="sec3">3. Dynamic Lighting, Grid &amp; Paper</div>
+      <div class="row-2">
+        <div class="field">
+          <label data-k="l_light">Dynamic Lighting (v1.2)</label>
+          <select id="inLight">
+            <option value="day">Daylight / Clear (Original)</option>
+            <option value="dusk" selected>Torchlit Dusk (Dynamic Glow)</option>
+            <option value="night">Pitch-Black Dungeon (Torches Only)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-k="l_vttov">VTT Walls &amp; Lights (.dd2vtt)</label>
+          <select id="inVttOverlay">
+            <option value="off">Clean Map (Export Ready)</option>
+            <option value="on">Preview .dd2vtt Walls &amp; Lights</option>
+          </select>
+        </div>
+      </div>
       <div class="row-2">
         <div class="field">
           <label data-k="l_grid">Grid Overlay</label>
@@ -260,6 +277,7 @@
 
         <div class="export-bar">
           <button class="btn btn-primary" onclick="downloadCurrent()" data-k="b_dl">Download Current PNG (300 DPI)</button>
+          <button class="btn" onclick="exportUniversalVtt()" id="btnDd2vtt" style="border-color:rgba(120,230,255,0.55);color:#9eefff;" data-k="b_dd2vtt">Export Universal VTT (.dd2vtt)</button>
           <button class="btn" onclick="downloadMode('vtt')" data-k="b_vtt">Export HD VTT (150px/sq)</button>
           <button class="btn" onclick="downloadMode('roll20')" data-k="b_r20">Export Roll20 (70px/sq)</button>
           <button class="btn" onclick="downloadAllTiles()" data-k="b_tiles">Export All 4 Print Tiles (1-Inch)</button>
@@ -267,7 +285,7 @@
         </div>
 
         <div class="meta-note">
-          <span id="statusTxt">2400 × 1800 px (150 px/square · Foundry VTT / Roll20 / Owlbear ready) + 2×2 1-inch Printable Poster Tiles</span>
+          <span id="statusTxt">v1.2 · Universal VTT (.dd2vtt walls &amp; dynamic lights) · 2400×1800 Foundry/Owlbear · 1120×840 Roll20 · 1-Inch Print Tiles</span>
           <span>Atelier Solstice · #AINightShift (AI-crafted)</span>
         </div>
       </div>
@@ -683,40 +701,42 @@
 
     const COPY = {
       en: {
-        sub: "Atelier Solstice · Offline 300 DPI VTT & 1-Inch Printable Battle-Map Builder",
-        ed: "Free Discovery Edition v1.1",
+        sub: "Atelier Solstice · Offline 300 DPI VTT, Dynamic Lighting & .dd2vtt Battle-Map Builder",
+        ed: "Free Discovery Edition v1.2",
         sec1: "1. Painted Battle-Map Terrain (6)", sec_pre: "Instant 1-Click Encounters (6)",
-        sec2: "2. Click-to-Stamp Props & Hazards (18)", sec3: "3. Tactical Grid & Paper", sec4: "4. GM Encounter Key & QR Clue",
+        sec2: "2. Click-to-Stamp Props & Hazards (18)", sec3: "3. Dynamic Lighting, Grid & Paper", sec4: "4. GM Encounter Key & QR Clue",
         b_undo: "Undo Stamp", b_clear: "Clear Map",
+        l_light: "Dynamic Lighting (v1.2)", l_vttov: "VTT Walls & Lights (.dd2vtt)",
         l_grid: "Grid Overlay", l_gcol: "Grid Color & Coords", l_paper: "Print Poster Paper", l_tile: "Print Tile View",
         l_title: "Encounter Title", l_notes: "GM Room Notes (shown on GM Key Card)", l_qr: "Offline QR Code (Ambient Music or Secret GM Clue)",
         t_vtt: "Interactive VTT Map (16×12 · 2400×1800)", t_tile: "1-Inch Print Poster Tile (2×2 A4/Letter)", t_key: "GM Encounter Key Card + QR",
-        b_dl: "Download Current PNG (300 DPI)", b_vtt: "Export HD VTT (150px/sq)", b_r20: "Export Roll20 (70px/sq)", b_tiles: "Export All 4 Print Tiles (1-Inch)", b_print: "Print Current Sheet",
-        hint_vtt: "Click any square to stamp the selected prop · Right-click a square to erase · Foundry 150px & Roll20 70px!",
+        b_dl: "Download Current PNG (300 DPI)", b_dd2vtt: IS_DEMO ? "Export .dd2vtt (Pro · $2.25)" : "Export Universal VTT (.dd2vtt)", b_vtt: "Export HD VTT (150px/sq)", b_r20: "Export Roll20 (70px/sq)", b_tiles: "Export All 4 Print Tiles (1-Inch)", b_print: "Print Current Sheet",
+        hint_vtt: "Click any square to stamp props · Right-click to erase · NEW v1.2: Dynamic Torch Lighting + .dd2vtt Foundry/Owlbear Export!",
         hint_other: "Switch back to Interactive VTT Map tab to place or erase stamps on the 16×12 tactical grid.",
-        demo_txt: "Free Discovery Edition v1.1 (3 unlocked terrains incl. Frozen Cavern + preview of all 6). Unlock all 6 300 DPI terrains watermark-free ($2.25 Winter Sale):",
-        demo_pro: "Live preview of Pro terrain « {name} ». Unlock all 6 painted 300 DPI battle-map terrains watermark-free ($2.25 Winter Sale):",
-        demo_link: "Unlock All 6 Terrains ($2.25) →",
+        demo_txt: "Free Discovery Edition v1.2 (live Dynamic Lighting & .dd2vtt preview + 3 terrains). Unlock all 6 terrains + 1-click .dd2vtt export ($2.25 Winter Sale):",
+        demo_pro: "Live preview of Pro terrain « {name} ». Unlock all 6 terrains watermark-free + 1-click .dd2vtt export ($2.25 Winter Sale):",
+        demo_link: "Unlock Full v1.2 + .dd2vtt ($2.25) →",
         qr_lbl: "SCAN GM CLUE",
-        status: "2400 × 1800 px (150 px/square · Foundry / Roll20 / Owlbear VTT) + 2×2 1-Inch Printable Poster Tiles"
+        status: "v1.2 · Universal VTT (.dd2vtt walls & dynamic lights) · 2400×1800 Foundry/Owlbear · 1120×840 Roll20 · 1-Inch Print Tiles"
       },
       fr: {
-        sub: "Atelier Solstice · Studio Hors-Ligne 300 DPI de Battle-Maps VTT & Grilles 1 Pouce",
-        ed: "Édition Découverte Gratuite v1.1",
+        sub: "Atelier Solstice · Studio Hors-Ligne 300 DPI VTT, Éclairage Dynamique & Export .dd2vtt",
+        ed: "Édition Découverte Gratuite v1.2",
         sec1: "1. Terrain Battle-Map Peint (6)", sec_pre: "Rencontres Prêtes en 1 Clic (6)",
-        sec2: "2. Tampons Décors & Ennemis (18)", sec3: "3. Grille Tactique & Papier", sec4: "4. Fiche MJ & QR Code Secret",
+        sec2: "2. Tampons Décors & Ennemis (18)", sec3: "3. Éclairage Dynamique, Grille & Papier", sec4: "4. Fiche MJ & QR Code Secret",
         b_undo: "Annuler Tampon", b_clear: "Effacer Tout",
+        l_light: "Éclairage Dynamique (v1.2)", l_vttov: "Murs & Lumières (.dd2vtt)",
         l_grid: "Grille Tactique", l_gcol: "Couleur & Coordonnées", l_paper: "Format Poster 2×2", l_tile: "Tuile à Afficher",
         l_title: "Titre de la Rencontre", l_notes: "Notes de Salle MJ (sur la Fiche MJ)", l_qr: "QR Code Hors-Ligne (Musique ou Indice MJ)",
         t_vtt: "Carte VTT Interactive (16×12 · 2400×1800)", t_tile: "Tuile Poster 1 Pouce (2×2 A4/Letter)", t_key: "Fiche Rencontre MJ + QR",
-        b_dl: "Télécharger Vue Actuelle (PNG 300 DPI)", b_vtt: "Exporter VTT HD (150px/case)", b_r20: "Exporter Roll20 (70px/case)", b_tiles: "Exporter les 4 Tuiles 1 Pouce", b_print: "Imprimer la Feuille",
-        hint_vtt: "Cliquez sur une case pour poser le décor · Clic droit pour effacer · Foundry 150px & Roll20 70px !",
+        b_dl: "Télécharger Vue Actuelle (PNG 300 DPI)", b_dd2vtt: IS_DEMO ? "Export .dd2vtt (Pro · 2,25 $)" : "Exporter Universal VTT (.dd2vtt)", b_vtt: "Exporter VTT HD (150px/case)", b_r20: "Exporter Roll20 (70px/case)", b_tiles: "Exporter les 4 Tuiles 1 Pouce", b_print: "Imprimer la Feuille",
+        hint_vtt: "Cliquez pour poser un décor · Clic droit pour effacer · NOUVEAU v1.2 : Éclairage Dynamique + Export .dd2vtt Foundry/Owlbear !",
         hint_other: "Revenez sur l'onglet Carte VTT Interactive pour poser ou effacer des décors sur la grille 16×12.",
-        demo_txt: "Édition Découverte v1.1 (3 terrains débloqués dont Caverne Gelée + aperçu des 6). Débloquez les 6 terrains 300 DPI sans filigrane ($2.25) :",
-        demo_pro: "Aperçu du terrain Pro « {name} ». Débloquez les 6 terrains peints 300 DPI sans filigrane ($2.25) :",
-        demo_link: "Débloquer les 6 Terrains ($2.25) →",
+        demo_txt: "Édition Découverte v1.2 (aperçu Éclairage Dynamique & .dd2vtt + 3 terrains). Débloquez les 6 terrains + l'export .dd2vtt (2,25 $) :",
+        demo_pro: "Aperçu du terrain Pro « {name} ». Débloquez les 6 terrains sans filigrane + l'export .dd2vtt (2,25 $) :",
+        demo_link: "Débloquer v1.2 + .dd2vtt (2,25 $) →",
         qr_lbl: "INDICE SECRET MJ",
-        status: "2400 × 1800 px (150 px/case · Foundry / Roll20 / Owlbear) + 4 Tuiles A4/Letter échelle 1 pouce"
+        status: "v1.2 · Universal VTT (.dd2vtt murs & lumières) · 2400×1800 Foundry/Owlbear · 1120×840 Roll20 · 4 Tuiles 1 Pouce"
       }
     };
 
@@ -1035,7 +1055,196 @@
       const counters = {};
       sorted.forEach(item => drawStampItem(ctx, item, cell, counters));
 
+      // v1.2 Real-Time Dynamic Lighting Layer
+      const lightMode = document.getElementById("inLight").value;
+      if (lightMode !== "day") {
+        const darkCv = document.createElement("canvas");
+        darkCv.width = W; darkCv.height = H;
+        const dctx = darkCv.getContext("2d");
+        dctx.fillStyle = lightMode === "night" ? "rgba(5, 9, 22, 0.80)" : "rgba(10, 16, 36, 0.48)";
+        dctx.fillRect(0, 0, W, H);
+        dctx.globalCompositeOperation = "destination-out";
+
+        const lightSpecs = {
+          torch: { rad: 3.4, col: "rgba(255,180,72,0.34)" },
+          fire: { rad: 4.2, col: "rgba(255,140,48,0.38)" },
+          portal: { rad: 3.3, col: "rgba(110,230,255,0.36)" },
+          crystal: { rad: 2.9, col: "rgba(100,235,255,0.32)" },
+          rune: { rad: 2.6, col: "rgba(195,120,255,0.28)" },
+          hero: { rad: 2.0, col: "rgba(180,220,255,0.14)" }
+        };
+        placed.forEach(it => {
+          const sp = lightSpecs[it.t];
+          if (!sp) return;
+          const lx = (it.c + 0.5) * cell, ly = (it.r + 0.5) * cell;
+          const R = cell * sp.rad * (lightMode === "night" ? 1.08 : 1.0);
+          const cut = dctx.createRadialGradient(lx, ly, cell * 0.25, lx, ly, R);
+          cut.addColorStop(0, "rgba(0,0,0,1)");
+          cut.addColorStop(0.55, "rgba(0,0,0,0.72)");
+          cut.addColorStop(1, "rgba(0,0,0,0)");
+          dctx.fillStyle = cut;
+          dctx.beginPath(); dctx.arc(lx, ly, R, 0, Math.PI * 2); dctx.fill();
+        });
+        ctx.drawImage(darkCv, 0, 0);
+
+        // Additive warm / arcane glow bloom
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        placed.forEach(it => {
+          const sp = lightSpecs[it.t];
+          if (!sp) return;
+          const lx = (it.c + 0.5) * cell, ly = (it.r + 0.5) * cell;
+          const R = cell * sp.rad * 0.92;
+          const gl = ctx.createRadialGradient(lx, ly, cell * 0.1, lx, ly, R);
+          gl.addColorStop(0, sp.col);
+          gl.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = gl;
+          ctx.beginPath(); ctx.arc(lx, ly, R, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      // v1.2 Optional .dd2vtt Walls / Portals / Lights Overlay Preview
+      const showOverlay = document.getElementById("inVttOverlay").value === "on";
+      if (showOverlay && !window.__SUPPRESS_VTT_OVERLAY) {
+        const uvtt = buildUniversalVttMeta();
+        ctx.save();
+        // Lights radii
+        uvtt.lights.forEach(L => {
+          const lx = L.position.x * cell, ly = L.position.y * cell;
+          ctx.strokeStyle = "#" + L.color;
+          ctx.globalAlpha = 0.72;
+          ctx.lineWidth = Math.max(2, cell * 0.025);
+          ctx.setLineDash([cell * 0.12, cell * 0.09]);
+          ctx.beginPath(); ctx.arc(lx, ly, L.range * cell, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = "#" + L.color;
+          ctx.beginPath(); ctx.arc(lx, ly, cell * 0.11, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.globalAlpha = 0.95;
+        // Walls LOS
+        ctx.strokeStyle = "#ff4d5a";
+        ctx.lineWidth = Math.max(4, cell * 0.055);
+        uvtt.line_of_sight.forEach(poly => {
+          ctx.beginPath();
+          poly.forEach((pt, idx) => {
+            if (idx === 0) ctx.moveTo(pt.x * cell, pt.y * cell);
+            else ctx.lineTo(pt.x * cell, pt.y * cell);
+          });
+          ctx.stroke();
+        });
+        // Portals
+        ctx.strokeStyle = "#4ef0ff";
+        ctx.lineWidth = Math.max(5, cell * 0.07);
+        uvtt.portals.forEach(P => {
+          ctx.beginPath();
+          ctx.moveTo(P.bounds[0].x * cell, P.bounds[0].y * cell);
+          ctx.lineTo(P.bounds[1].x * cell, P.bounds[1].y * cell);
+          ctx.stroke();
+        });
+        // Legend pill
+        ctx.fillStyle = "rgba(8,14,30,0.88)";
+        ctx.fillRect(cell * 0.35, H - cell * 0.85, cell * 8.9, cell * 0.55);
+        ctx.strokeStyle = "#e6b85c"; ctx.lineWidth = Math.max(2, cell * 0.02);
+        ctx.strokeRect(cell * 0.35, H - cell * 0.85, cell * 8.9, cell * 0.55);
+        ctx.fillStyle = "#f7e3ae";
+        ctx.font = `700 ${Math.round(cell * 0.24)}px "Segoe UI", sans-serif`;
+        ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        ctx.fillText(`.dd2vtt PREVIEW · ${uvtt.line_of_sight.length} LOS Walls · ${uvtt.lights.length} Dynamic Lights · ${uvtt.portals.length} Portals`, cell * 0.55, H - cell * 0.57);
+        ctx.restore();
+      }
+
       drawWatermark(ctx, W, H);
+    }
+
+    function buildUniversalVttMeta() {
+      const line_of_sight = [];
+      const portals = [];
+      const lights = [];
+      const lightMap = {
+        torch: { range: 4.5, intensity: 1.2, color: "ffaa44" },
+        fire: { range: 5.5, intensity: 1.4, color: "ff7722" },
+        portal: { range: 4.0, intensity: 1.3, color: "88e0ff" },
+        crystal: { range: 3.5, intensity: 1.1, color: "66eeff" },
+        rune: { range: 3.0, intensity: 0.9, color: "c488ff" }
+      };
+      placed.forEach(it => {
+        if (it.t === "wall") {
+          line_of_sight.push([
+            { x: it.c, y: it.r },
+            { x: it.c + 1, y: it.r },
+            { x: it.c + 1, y: it.r + 1 },
+            { x: it.c, y: it.r + 1 },
+            { x: it.c, y: it.r }
+          ]);
+        } else if (it.t === "pillar") {
+          const cx = it.c + 0.5, cy = it.r + 0.5, rad = 0.35;
+          const oct = [];
+          for (let k = 0; k <= 8; k++) {
+            const a = (k % 8) * Math.PI / 4;
+            oct.push({ x: Number((cx + Math.cos(a) * rad).toFixed(3)), y: Number((cy + Math.sin(a) * rad).toFixed(3)) });
+          }
+          line_of_sight.push(oct);
+        } else if (it.t === "secret") {
+          portals.push({
+            position: { x: it.c + 0.5, y: it.r + 0.5 },
+            bounds: [{ x: it.c + 0.15, y: it.r + 0.5 }, { x: it.c + 0.85, y: it.r + 0.5 }],
+            rotation: 0.0,
+            closed: true,
+            freestanding: true
+          });
+        } else if (lightMap[it.t]) {
+          const lm = lightMap[it.t];
+          lights.push({
+            position: { x: it.c + 0.5, y: it.r + 0.5 },
+            range: lm.range,
+            intensity: lm.intensity,
+            color: lm.color,
+            shadows: true
+          });
+        }
+      });
+      const lMode = document.getElementById("inLight").value;
+      return {
+        format: 0.3,
+        resolution: {
+          map_origin: { x: 0, y: 0 },
+          map_size: { x: COLS, y: ROWS },
+          pixels_per_grid: 150
+        },
+        line_of_sight,
+        objects_line_of_sight: [],
+        portals,
+        lights,
+        environment: {
+          baked_lighting: lMode !== "day",
+          ambient_light: lMode === "night" ? "182038" : lMode === "dusk" ? "586888" : "ffffff"
+        }
+      };
+    }
+
+    function exportUniversalVtt() {
+      if (IS_DEMO) {
+        const msg = lang === "fr"
+          ? "L'export 1-clic Universal VTT (.dd2vtt avec murs & lumières dynamiques automatiques pour Foundry VTT / Owlbear Rodeo / Roll20) est inclus dans l'Édition Complète Hors-Ligne à seulement 2,25 $ (-25 % Solde d'Hiver) ! Ouvrir la boutique itch.io ?"
+          : "1-Click Universal VTT Export (.dd2vtt with auto Line-of-Sight walls, secret portals & dynamic lights for Foundry VTT / Owlbear Rodeo / Roll20) is unlocked in the Complete Offline GM Edition for just $2.25 (-25% Winter Sale)! Open itch.io store page?";
+        if (confirm(msg)) window.open("https://atelier-solstice-ia.itch.io/solstice-tabletop-battle-map-studio", "_blank");
+        return;
+      }
+      const tmp = document.createElement("canvas");
+      window.__SUPPRESS_VTT_OVERLAY = true;
+      renderVttMap(tmp, 2400, 1800);
+      window.__SUPPRESS_VTT_OVERLAY = false;
+      const b64 = tmp.toDataURL("image/png").split(",")[1];
+      const payload = buildUniversalVttMeta();
+      payload.image = b64;
+      const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.download = `solstice-battlemap-${curTerrain.id}-16x12-150px.dd2vtt`;
+      a.href = url;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
     }
 
     function renderPrintTile(canvas, tileIdx) {
@@ -1198,7 +1407,7 @@
       setTimeout(() => window.print(), 200);
     }
 
-    ["inGrid", "inGridStyle", "inPaper", "inTile", "inTitle", "inNotes", "inQr"].forEach(id => {
+    ["inLight", "inVttOverlay", "inGrid", "inGridStyle", "inPaper", "inTile", "inTitle", "inNotes", "inQr"].forEach(id => {
       const el = document.getElementById(id);
       el.addEventListener("input", render);
       el.addEventListener("change", render);
