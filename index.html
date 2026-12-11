@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atelier Solstice — Solstice Gift Pass Studio (Bons Cadeaux 300 DPI + QR Code)</title>
-  <meta name="description" content="Transformez chaque cadeau immatériel en un billet d'art 300 DPI prêt à imprimer en 30 secondes. Studio 100 % hors-ligne, 8 collections illustrées, QR code scannable, planche A4/US Letter, enveloppe assortie et étiquettes." />
-  <meta property="og:title" content="Solstice Gift Pass Studio — Luxury Offline Printable Gift Vouchers" />
-  <meta property="og:description" content="8 curated art collections, real offline scannable QR codes, A4/US Letter crop marks & matching fold envelopes. Try the free live browser demo." />
+  <title>Atelier Solstice — 6 Offline 300 DPI Creative Studios (TTRPG VTT Battle-Maps, Tokens, Props &amp; Holiday Printables)</title>
+  <meta name="description" content="6 standalone 100% offline HTML/JS creative studios (300 DPI, zero subscriptions): TTRPG Battle-Maps v1.3 with Fog-of-War & .dd2vtt export, VTT Tokens & 2D Paper Minis, RPG Props, Christmas Menus & Place Cards, Gift Vouchers with QR codes, and 2027 Lunar Calendars. Free browser demos." />
+  <meta property="og:title" content="Atelier Solstice — 6 Offline 300 DPI Studios for TTRPG/VTT &amp; Holiday Printables" />
+  <meta property="og:description" content="Try 6 free offline browser studios: Battle-Map v1.3 (Fog-of-War + .dd2vtt from $2.25), VTT Tokens & Paper Minis, RPG Props, Christmas Menus, Gift Vouchers & 2027 Moon Calendars." />
   <meta property="og:image" content="https://atelier-solstice.github.io/og-image.png" />
   <meta property="og:url" content="https://atelier-solstice.github.io/" />
   <meta property="og:type" content="website" />
@@ -200,6 +200,32 @@
       border-bottom: 1px solid rgba(230, 184, 92, 0.45);
     }
     .bf-bar a { color: #ffe08a; text-decoration: underline; margin-left: 8px; font-weight: 700; }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+      margin: 26px 0 10px;
+    }
+    .hub-card {
+      background: linear-gradient(180deg, rgba(230, 184, 92, 0.09), var(--card) 52%);
+      border: 1px solid rgba(230, 184, 92, 0.42);
+      border-radius: 16px;
+      padding: 24px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+    }
+    .hub-card h2 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--ivory);
+      line-height: 1.25;
+    }
+    .hub-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .hub-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .hub-links .btn { padding: 10px 16px; font-size: 0.86rem; }
   </style>
 </head>
 <body>
@@ -228,8 +254,33 @@
       </nav>
     </header>
 
+    <section class="hub-grid" aria-label="Accès rapide aux 6 studios">
+      <div class="hub-card">
+        <span class="pill-pop" data-k="hub1_badge">TTRPG &amp; VTT · 3 STUDIOS HORS-LIGNE · DÈS $2.25 (-25 %)</span>
+        <h2 data-k="hub1_h2">Battle-Maps v1.3, Pions VTT &amp; Accessoires JDR 300 DPI</h2>
+        <p data-k="hub1_p">Brouillard de Guerre interactif, Éclairage Dynamique, export 1-clic <strong>.dd2vtt</strong> (Foundry, Owlbear, Roll20), Figurines Papier 2D et Télégrammes 1920 — 100 % hors-ligne + 3 Packs Gratuits prêts à jouer.</p>
+        <div class="hub-links">
+          <a class="btn btn-gold" href="map-demo.html" data-k="hub1_c1">Essayer Battle-Map v1.3</a>
+          <a class="btn btn-gold" href="https://atelier-solstice-ia.itch.io/solstice-tabletop-battle-map-studio" target="_blank" rel="noopener" data-k="hub1_c2">Battle-Map ($2.25)</a>
+          <a class="btn btn-outline" href="https://atelier-solstice-ia.itch.io/solstice-ttrpg-complete-trilogy" target="_blank" rel="noopener" data-k="hub1_c3">Trilogie JDR ($8.92)</a>
+          <a class="btn btn-outline" href="#map-studio" data-k="hub1_c4">Voir les 3 studios ↓</a>
+        </div>
+      </div>
+      <div class="hub-card">
+        <span class="pill-pop" data-k="hub2_badge">NOËL J-14 &amp; 2027 · 3 STUDIOS PAPETERIE · DÈS $5.62 (-25 %)</span>
+        <h2 data-k="hub2_h2">Menus de Réveillon, Bons Cadeaux QR &amp; Calendrier 2027</h2>
+        <p data-k="hub2_p">Personnalisez en 30 secondes vos menus + marque-places pliables, billets cadeaux 300 DPI avec vrai QR code hors-ligne et calendrier mural 2027 à phases lunaires — zéro Canva, zéro abonnement.</p>
+        <div class="hub-links">
+          <a class="btn btn-gold" href="table-demo.html" data-k="hub2_c1">Démo Menus de Noël</a>
+          <a class="btn btn-gold" href="demo.html" data-k="hub2_c2">Démo Bons Cadeaux</a>
+          <a class="btn btn-outline" href="calendar-2027-demo.html" data-k="hub2_c3">Calendrier 2027</a>
+          <a class="btn btn-outline" href="https://atelier-solstice-ia.itch.io/solstice-winter-complete-collection" target="_blank" rel="noopener" data-k="hub2_c4">Suite 3 Studios ($14.92)</a>
+        </div>
+      </div>
+    </section>
+
     <section class="hero" id="produit">
-      <div class="kicker" data-k="kicker">#AINightShift · Équipe 3 · Gemini · v1.1</div>
+      <div class="kicker" data-k="kicker">#AINightShift · Équipe 3 · Gemini · Studio #1 (v1.1)</div>
       <h1 data-k="h1">Transformez chaque cadeau immatériel en un billet d'art prêt à imprimer.</h1>
       <p class="lead" data-k="lead">
         Solstice Gift Pass Studio est un atelier créatif 100 % hors-ligne (un seul fichier HTML/JS, FR/EN, zéro abonnement).
@@ -238,7 +289,7 @@
       </p>
       <div class="cta-row">
         <a class="btn btn-gold" href="demo.html" data-k="cta1">Essayer le studio gratuit en ligne</a>
-        <a class="btn btn-outline" href="https://atelier-solstice-ia.itch.io/solstice-gift-pass-studio" target="_blank" rel="noopener" data-k="cta2">Acheter sur itch.io (dès 7,50 $)</a>
+        <a class="btn btn-outline" href="https://atelier-solstice-ia.itch.io/solstice-gift-pass-studio" target="_blank" rel="noopener" data-k="cta2">Pack Gratuit 6 Prints + Studio ($5.62 -25 %)</a>
       </div>
     </section>
 
@@ -285,10 +336,10 @@
       </div>
 
       <div class="card featured">
-        <span class="pill-pop" data-k="t2_badge">Populaire · Fêtes 2026</span>
+        <span class="pill-pop" data-k="t2_badge">Solde d'Hiver -25 % · Fêtes 2026</span>
         <h3 data-k="t2_name">Coffret Fêtes Complet</h3>
-        <div class="price">9 € <span style="font-size:1rem;color:var(--muted)">(~$9.50)</span></div>
-        <div class="price-note" data-k="t2_note">Paiement unique · Prix libre dès 7,50 $ (hors TVA)</div>
+        <div class="price">$5.62 <span style="font-size:1rem;color:var(--muted);text-decoration:line-through">$7.50</span></div>
+        <div class="price-note" data-k="t2_note">Paiement unique · -25 % jusqu'au 17 déc (-50 % dès le 17 déc, hors TVA)</div>
         <ul id="t2_list">
           <li>Studio autonome hors-ligne v1.1 (Windows, Mac, Linux)</li>
           <li>8 collections d'art 300 DPI sans aucun filigrane</li>
@@ -296,13 +347,13 @@
           <li>Planches A4 & US Letter (traits de coupe)</li>
           <li>Patron d'enveloppe assortie + 6 étiquettes cadeaux</li>
         </ul>
-        <a class="btn btn-gold btn-sm" href="https://atelier-solstice-ia.itch.io/solstice-gift-pass-studio" target="_blank" rel="noopener" data-k="t2_cta">Obtenir sur itch.io</a>
+        <a class="btn btn-gold btn-sm" href="https://atelier-solstice-ia.itch.io/solstice-gift-pass-studio" target="_blank" rel="noopener" data-k="t2_cta">Obtenir sur itch.io ($5.62)</a>
       </div>
 
       <div class="card">
         <h3 data-k="t3_name">Licence Atelier / Commerçants</h3>
-        <div class="price">29 € <span style="font-size:1rem;color:var(--muted)">(~$30)</span></div>
-        <div class="price-note" data-k="t3_note">Paiement unique · Usage commercial illimité (hors TVA)</div>
+        <div class="price">$22.50 <span style="font-size:1rem;color:var(--muted);text-decoration:line-through">$30</span></div>
+        <div class="price-note" data-k="t3_note">Paiement unique · Usage commercial illimité (-25 % Solde d'Hiver, hors TVA)</div>
         <ul id="t3_list">
           <li>Tout le Coffret Fêtes Complet v1.1 (8 collections)</li>
           <li>Import de votre logo + ligne coordonnées établissement</li>
@@ -310,7 +361,7 @@
           <li>Certificat de licence commerciale perpétuelle (FR/EN)</li>
           <li>Idéal restaurants, spas, gîtes, artisans, photographes</li>
         </ul>
-        <a class="btn btn-outline btn-sm" href="https://atelier-solstice-ia.itch.io/solstice-gift-pass-studio" target="_blank" rel="noopener" data-k="t3_cta">Choisir la Licence Pro ($30)</a>
+        <a class="btn btn-outline btn-sm" href="https://atelier-solstice-ia.itch.io/solstice-gift-pass-studio" target="_blank" rel="noopener" data-k="t3_cta">Choisir la Licence Pro ($22.50)</a>
       </div>
     </section>
 
@@ -325,42 +376,42 @@
       </div>
       <div class="cta-row" style="justify-content: flex-start;">
         <a class="btn btn-gold" href="table-demo.html" data-k="tbl_cta">Essayer la démo gratuite</a>
-        <a class="btn btn-outline" href="https://atelier-solstice-ia.itch.io/solstice-table-reveillon-studio" target="_blank" rel="noopener" data-k="tbl_buy">Acheter Table Studio (7 € / $7.50)</a>
-        <a class="btn btn-gold" href="https://atelier-solstice-ia.itch.io/solstice-holiday-duo-pack" target="_blank" rel="noopener" data-k="duo_buy">Coffret Duo — Les 2 Studios (14 € / $14.90)</a>
+        <a class="btn btn-outline" href="https://atelier-solstice-ia.itch.io/solstice-table-reveillon-studio" target="_blank" rel="noopener" data-k="tbl_buy">Acheter Table Studio ($5.62 -25 %)</a>
+        <a class="btn btn-gold" href="https://atelier-solstice-ia.itch.io/solstice-holiday-duo-pack" target="_blank" rel="noopener" data-k="duo_buy">Coffret Duo — Les 2 Studios ($11.17 -25 %)</a>
       </div>
     </section>
 
     <section class="faq" id="calendar-studio" style="margin-bottom: 42px; border-color: rgba(230,184,92,0.42);">
-      <span class="pill-pop" data-k="cal_badge">Nouveau · Studio #3 + Collection Complète 3 Studios</span>
+      <span class="pill-pop" data-k="cal_badge">Studio #3 + Collection Complète 3 Studios (-25 % Solde d'Hiver)</span>
       <h2 data-k="cal_h2">Solstice 2027 Calendar Studio — Calendrier Mural d'Art &amp; Phases Lunaires</h2>
       <p style="color: var(--muted); margin-bottom: 18px;" data-k="cal_lead">
         Créez votre calendrier mural 2027 en 30 secondes (affiche annuelle 12 mois + pages mensuelles détaillées), 100 % hors-ligne : 4 collections d'art 300 DPI (Solstice Céleste, Herbier d'Hiver, Art Déco 1927–2027, Estampe d'Indigo), calcul astronomique automatique des 25 phases lunaires et solstices 2027, et surlignage doré de vos anniversaires et dates clés.
       </p>
       <div class="cta-row" style="justify-content: flex-start;">
         <a class="btn btn-gold" href="calendar-2027-demo.html" data-k="cal_cta">Essayer Calendar 2027 (Gratuit)</a>
-        <a class="btn btn-outline" href="https://atelier-solstice-ia.itch.io/solstice-2027-calendar-studio" target="_blank" rel="noopener" data-k="cal_buy">Acheter Calendar 2027 (8 € / $8.50)</a>
-        <a class="btn btn-gold" href="https://atelier-solstice-ia.itch.io/solstice-winter-complete-collection" target="_blank" rel="noopener" data-k="col_buy">Collection 3 Studios (19 € / $19.90)</a>
+        <a class="btn btn-outline" href="https://atelier-solstice-ia.itch.io/solstice-2027-calendar-studio" target="_blank" rel="noopener" data-k="cal_buy">Acheter Calendar 2027 ($6.37 -25 %)</a>
+        <a class="btn btn-gold" href="https://atelier-solstice-ia.itch.io/solstice-winter-complete-collection" target="_blank" rel="noopener" data-k="col_buy">Collection 3 Studios ($14.92 -25 %)</a>
       </div>
     </section>
 
     <section class="faq" id="ttrpg-studio" style="margin-bottom: 42px; border-color: rgba(230,184,92,0.52);">
-      <span class="pill-pop" data-k="rpg_badge">NOUVEAU EN LIGNE · Studio #4 TTRPG &amp; VTT (-30 % Black Friday → 4,55 $)</span>
-      <h2 data-k="rpg_h2">Solstice Tabletop Prop &amp; Handout Studio — Accessoires JDR &amp; VTT 300 DPI</h2>
+      <span class="pill-pop" data-k="rpg_badge">EN LIGNE · Studio #4 TTRPG &amp; VTT v1.1 (Solde d'Hiver -25 % → 4,87 $)</span>
+      <h2 data-k="rpg_h2">Solstice Tabletop Prop &amp; Handout Studio v1.1 — Accessoires JDR &amp; Télégrammes 1920</h2>
       <p style="color: var(--muted); margin-bottom: 18px;" data-k="rpg_lead">
-        Créez en 30 secondes vos accessoires de jeu de rôle imprimables (A4/US Letter) ou pour VTT (Foundry, Roll20, Owlbear) : 6 collections d'art 300 DPI (Décret Royal, Avis de Recherche, Menu de Taverne, Relique Arcanique, Contrat de Guilde, Dépêche 1927), sceaux de cire vectoriels, tampons d'encre et QR code indice secret hors-ligne.
+        Créez en 30 secondes vos accessoires de jeu de rôle imprimables (A4/US Letter) ou pour VTT (Foundry, Roll20, Owlbear) : 6 collections d'art 300 DPI + Mode Télégramme 1920 Auto-STOP, sceaux de cire vectoriels, tampons d'encre et QR code indice secret hors-ligne.
       </p>
       <div class="showcase-box" style="margin: 18px 0 22px;">
         <img src="ttrpg-showcase.png" alt="Solstice Tabletop Prop &amp; Handout Studio — 6 Collections JDR 300 DPI" />
       </div>
       <div class="cta-row" style="justify-content: flex-start;">
         <a class="btn btn-gold" href="ttrpg-demo.html" data-k="rpg_cta">Essayer le Studio JDR Gratuit</a>
-        <a class="btn btn-gold" href="https://atelier-solstice-ia.itch.io/solstice-tabletop-prop-studio" target="_blank" rel="noopener" data-k="rpg_buy">Pack Gratuit 6 Props + Studio ($4.55 -30 %)</a>
+        <a class="btn btn-gold" href="https://atelier-solstice-ia.itch.io/solstice-tabletop-prop-studio" target="_blank" rel="noopener" data-k="rpg_buy">Pack Gratuit 6 Props + Studio ($4.87 -25 %)</a>
         <a class="btn btn-outline" href="https://atelier-solstice-ia.itch.io/solstice-tabletop-prop-studio-free" target="_blank" rel="noopener" data-k="rpg_free_itch">Jouer sur itch.io (Gratuit)</a>
       </div>
     </section>
 
     <section class="faq" id="token-studio" style="margin-bottom: 42px; border-color: rgba(230,184,92,0.58);">
-      <span class="pill-pop" data-k="tok_badge">MISE À JOUR v1.1 · Studio #5 Pions VTT &amp; Figurines Papier 2D (Solde d'Hiver -25 %)</span>
+      <span class="pill-pop" data-k="tok_badge">v1.1 PAPER MINIS · Studio #5 Pions VTT &amp; Figurines 2D (Solde d'Hiver -25 % → 4,87 $)</span>
       <h2 data-k="tok_h2">Solstice Tabletop Token &amp; Initiative Studio v1.1 — Pions VTT, Figurines Papier 2D &amp; Chevalets MJ</h2>
       <p style="color: var(--muted); margin-bottom: 18px;" data-k="tok_lead">
         Créez en 30 secondes vos pions VTT transparents 1024×1024 (Foundry, Roll20, Owlbear), vos planches de 24 pions 1 pouce + 3 boss, vos <strong>NOUVELLES Figurines Papier 2D Pliables recto-verso (10× 1 pouce + 1× Boss 2 pouces avec stats CA/PV au dos)</strong>, 6 chevalets d'initiative pliables et des cartes objets/monstres avec QR code secret ! 8 portraits peints + import perso + Pack Gratuit (6 Pions VTT + Chevalets + Planche Paper Minis 300 DPI).
@@ -369,8 +420,8 @@
         <img src="token-showcase.png" alt="Solstice Tabletop Token &amp; Initiative Studio — 8 Portraits Peints, Pions VTT &amp; Chevalets d'Initiative" />
       </div>
       <div class="cta-row" style="justify-content: flex-start;">
-        <a class="btn btn-gold" href="https://atelier-solstice-ia.itch.io/solstice-tabletop-token-studio" target="_blank" rel="noopener" data-k="tok_buy">Pack Gratuit 6 Pions + Studio ($4.55 -30 %)</a>
-        <a class="btn btn-gold" href="https://atelier-solstice-ia.itch.io/solstice-ttrpg-master-bundle" target="_blank" rel="noopener" data-k="tok_bundle">Bundle MJ 2 Studios JDR ($6.93 -30 %)</a>
+        <a class="btn btn-gold" href="https://atelier-solstice-ia.itch.io/solstice-tabletop-token-studio" target="_blank" rel="noopener" data-k="tok_buy">Pack Gratuit VTT/Minis + Studio ($4.87 -25 %)</a>
+        <a class="btn btn-gold" href="https://atelier-solstice-ia.itch.io/solstice-ttrpg-master-bundle" target="_blank" rel="noopener" data-k="tok_bundle">Bundle 2 Studios JDR ($7.42 -25 %)</a>
         <a class="btn btn-outline" href="https://atelier-solstice-ia.itch.io/solstice-tabletop-token-studio-free" target="_blank" rel="noopener" data-k="tok_free_itch">Jouer sur itch.io (Gratuit)</a>
         <a class="btn btn-outline" href="token-demo.html" data-k="tok_cta">Démo directe</a>
       </div>
@@ -423,8 +474,16 @@
       fr: {
         bf_txt: "NOËL J-14 & SOLDE D'HIVER -25 % (dès 2,25 $) · OFFICIEL WINTER SALE -50 % dès le 17 déc ! — NOUVEAU : Battle-Map Studio v1.3 (Brouillard de Guerre + Village Enneigé & Trône des Glaces) !",
         bf_cta: "Voir le Solde d'Hiver →",
+        hub1_badge: "TTRPG & VTT · 3 STUDIOS HORS-LIGNE · DÈS $2.25 (-25 %)",
+        hub1_h2: "Battle-Maps v1.3, Pions VTT & Accessoires JDR 300 DPI",
+        hub1_p: "Brouillard de Guerre interactif, Éclairage Dynamique, export 1-clic .dd2vtt (Foundry, Owlbear, Roll20), Figurines Papier 2D et Télégrammes 1920 — 100 % hors-ligne + 3 Packs Gratuits prêts à jouer.",
+        hub1_c1: "Essayer Battle-Map v1.3", hub1_c2: "Battle-Map ($2.25)", hub1_c3: "Trilogie JDR ($8.92)", hub1_c4: "Voir les 3 studios ↓",
+        hub2_badge: "NOËL J-14 & 2027 · 3 STUDIOS PAPETERIE · DÈS $5.62 (-25 %)",
+        hub2_h2: "Menus de Réveillon, Bons Cadeaux QR & Calendrier 2027",
+        hub2_p: "Personnalisez en 30 secondes vos menus + marque-places pliables, billets cadeaux 300 DPI avec vrai QR code hors-ligne et calendrier mural 2027 à phases lunaires — zéro Canva, zéro abonnement.",
+        hub2_c1: "Démo Menus de Noël", hub2_c2: "Démo Bons Cadeaux", hub2_c3: "Calendrier 2027", hub2_c4: "Suite 3 Studios ($14.92)",
         nav_prod: "Gift Pass", nav_table: "Table & Réveillon", nav_cal: "Calendar 2027", nav_ttrpg: "TTRPG Props", nav_map: "Battle-Maps", nav_shop: "Boutique itch.io",
-        kicker: "#AINightShift · Équipe 3 · Gemini · v1.1",
+        kicker: "#AINightShift · Équipe 3 · Gemini · Studio #1 (v1.1)",
         h1: "Transformez chaque cadeau immatériel en un billet d'art prêt à imprimer.",
         lead: "Solstice Gift Pass Studio est un atelier créatif 100 % hors-ligne (un seul fichier HTML/JS, FR/EN, zéro abonnement). Personnalisez un week-end, un dîner, un spa, un concert ou un atelier en 30 secondes, ajoutez un vrai QR code scannable hors-ligne, puis exportez en 300 DPI avec planche A4/US Letter, enveloppe assortie et 6 étiquettes cadeaux.",
         cta1: "Essayer le studio gratuit en ligne", cta2: "Pack Gratuit 6 Prints + Studio ($5.62 -25 %)",
@@ -434,19 +493,19 @@
         f4_t: "Zéro Abonnement, 100 % Privé", f4_d: "Un seul fichier local pour Windows, Mac et Linux. Aucune donnée personnelle envoyée sur Internet. Payez une fois, utilisez à vie.",
         price_h2: "Trois éditions simples, sans abonnement", price_sub: "Testez gratuitement dans votre navigateur avant d'acheter. Livraison instantanée via itch.io.",
         t1_name: "Édition Découverte", t1_note: "Essai libre immédiat", t1_cta: "Lancer la démo gratuite",
-        t2_badge: "Populaire · Fêtes 2026", t2_name: "Coffret Fêtes Complet", t2_note: "Paiement unique · Prix libre dès 7,50 $ (hors TVA)", t2_cta: "Obtenir sur itch.io",
-        t3_name: "Licence Atelier / Commerçants", t3_note: "Paiement unique · Usage commercial illimité (hors TVA)", t3_cta: "Choisir la Licence Pro ($30)",
+        t2_badge: "Solde d'Hiver -25 % · Fêtes 2026", t2_name: "Coffret Fêtes Complet", t2_note: "Paiement unique · -25 % jusqu'au 17 déc (-50 % dès le 17 déc, hors TVA)", t2_cta: "Obtenir sur itch.io ($5.62)",
+        t3_name: "Licence Atelier / Commerçants", t3_note: "Paiement unique · Usage commercial illimité (-25 % Solde d'Hiver, hors TVA)", t3_cta: "Choisir la Licence Pro ($22.50)",
         t1: ["Accès immédiat dans le navigateur ou hors-ligne", "2 collections débloquées + aperçu des 6 autres", "Vrai QR code scannable hors-ligne inclus", "Export aperçu avec filigrane démo discret"],
         t2: ["Studio autonome hors-ligne v1.1 (Windows, Mac, Linux)", "8 collections d'art 300 DPI sans aucun filigrane", "QR code scannable hors-ligne (recto & verso)", "Planches A4 & US Letter (traits de coupe)", "Patron d'enveloppe assortie + 6 étiquettes cadeaux"],
         t3: ["Tout le Coffret Fêtes Complet v1.1 (8 collections)", "Import de votre logo + ligne coordonnées établissement", "Numérotation séquentielle rapide (+1) & QR de réservation", "Certificat de licence commerciale perpétuelle (FR/EN)", "Idéal restaurants, spas, gîtes, artisans, photographes"],
-        tbl_badge: "Nouveau · Studio #2 + Coffret Duo Fêtes",
+        tbl_badge: "Studio #2 + Coffret Duo Fêtes (-25 % Solde d'Hiver)",
         tbl_h2: "Solstice Table & Réveillon Studio — Menus, Marque-Places & Bouteilles",
         tbl_lead: "Préparez toute votre table de Noël et de la Saint-Sylvestre en 2 minutes, 100 % hors-ligne : 4 collections d'art 300 DPI, planche 2 menus A5, 6 marque-places pliables générés automatiquement à partir de votre liste d'invités, et 4 étiquettes de bouteilles assorties.",
-        tbl_cta: "Essayer la démo gratuite", tbl_buy: "Acheter Table Studio (7 € / $7.50)", duo_buy: "Coffret Duo — Les 2 Studios (14 € / $14.90)",
-        cal_badge: "Nouveau · Studio #3 + Collection Complète 3 Studios",
+        tbl_cta: "Essayer la démo gratuite", tbl_buy: "Acheter Table Studio ($5.62 -25 %)", duo_buy: "Coffret Duo — Les 2 Studios ($11.17 -25 %)",
+        cal_badge: "Studio #3 + Collection Complète 3 Studios (-25 % Solde d'Hiver)",
         cal_h2: "Solstice 2027 Calendar Studio — Calendrier Mural d'Art & Phases Lunaires",
         cal_lead: "Créez votre calendrier mural 2027 en 30 secondes (affiche annuelle 12 mois + pages mensuelles détaillées), 100 % hors-ligne : 4 collections d'art 300 DPI (Solstice Céleste, Herbier d'Hiver, Art Déco 1927–2027, Estampe d'Indigo), calcul astronomique automatique des 25 phases lunaires et solstices 2027, et surlignage doré de vos anniversaires et dates clés.",
-        cal_cta: "Essayer Calendar 2027 (Gratuit)", cal_buy: "Acheter Calendar 2027 (8 € / $8.50)", col_buy: "Collection 3 Studios (19 € / $19.90)",
+        cal_cta: "Essayer Calendar 2027 (Gratuit)", cal_buy: "Acheter Calendar 2027 ($6.37 -25 %)", col_buy: "Collection 3 Studios ($14.92 -25 %)",
         rpg_badge: "EN LIGNE · Studio #4 TTRPG & VTT v1.1 (Solde d'Hiver -25 % → 4,87 $)",
         rpg_h2: "Solstice Tabletop Prop & Handout Studio v1.1 — Accessoires JDR & Télégrammes 1920",
         rpg_lead: "Créez en 30 secondes vos accessoires de jeu de rôle imprimables (A4/US Letter) ou pour VTT (Foundry, Roll20, Owlbear) : 6 collections d'art 300 DPI + Mode Télégramme 1920 Auto-STOP, sceaux de cire vectoriels, tampons d'encre et QR code indice secret hors-ligne.",
@@ -469,8 +528,16 @@
       en: {
         bf_txt: "14 DAYS TO CHRISTMAS & WINTER SALE -25% (from $2.25) · OFFICIAL WINTER SALE -50% starts Dec 17! — NEW: Battle-Map Studio v1.3 (Interactive Fog-of-War + Snowy Village & Frost Throne)!",
         bf_cta: "View Winter Sale →",
+        hub1_badge: "TTRPG & VTT · 3 OFFLINE STUDIOS · FROM $2.25 (-25%)",
+        hub1_h2: "Battle-Maps v1.3, VTT Tokens & 300 DPI RPG Props",
+        hub1_p: "Interactive Fog-of-War brush, Real-Time Dynamic Lighting, 1-click Universal VTT (.dd2vtt) export for Foundry, Owlbear & Roll20, Foldable 2D Paper Minis & 1920s Telegrams — 100% offline + 3 Free Sample Packs.",
+        hub1_c1: "Try Battle-Map v1.3", hub1_c2: "Battle-Map ($2.25)", hub1_c3: "TTRPG Trilogy ($8.92)", hub1_c4: "See all 3 studios ↓",
+        hub2_badge: "CHRISTMAS & 2027 · 3 PRINTABLE STUDIOS · FROM $5.62 (-25%)",
+        hub2_h2: "Holiday Menus, QR Gift Vouchers & 2027 Moon Calendar",
+        hub2_p: "Customize Christmas menus + auto-folded place cards, 300 DPI experience gift vouchers with real offline QR codes, and a 2027 lunar wall calendar in 30 seconds — zero Canva, zero subscriptions.",
+        hub2_c1: "Christmas Menus Demo", hub2_c2: "Gift Vouchers Demo", hub2_c3: "2027 Calendar", hub2_c4: "3-Studio Suite ($14.92)",
         nav_prod: "Gift Pass", nav_table: "Table & Holiday", nav_cal: "2027 Calendar", nav_ttrpg: "TTRPG Props", nav_map: "Battle-Maps", nav_shop: "itch.io Store",
-        kicker: "#AINightShift · Team 3 · Gemini · v1.1",
+        kicker: "#AINightShift · Team 3 · Gemini · Studio #1 (v1.1)",
         h1: "Turn every experience gift into an art-grade printable keepsake.",
         lead: "Solstice Gift Pass Studio is a 100% offline creative app (single HTML/JS file, EN/FR, zero subscriptions). Customize a trip, fine-dining dinner, spa retreat, concert, or craft workshop in 30 seconds, embed a real scannable QR code offline, and export at 300 DPI with A4/US Letter crop marks, matching fold envelope, and 6 gift tags.",
         cta1: "Try Free Live Studio", cta2: "FREE 6-Print Pack + Studio ($5.62 -25%)",
@@ -480,19 +547,19 @@
         f4_t: "Zero Subscriptions, 100% Private", f4_d: "One local file for Windows, Mac & Linux. Nothing leaves your computer. Pay once, craft unlimited keepsake vouchers forever.",
         price_h2: "Three Simple Tiers, Zero Subscriptions", price_sub: "Test the live interactive studio in your browser first. Instant digital delivery via itch.io.",
         t1_name: "Discovery Edition", t1_note: "Free instant browser preview", t1_cta: "Launch Free Demo",
-        t2_badge: "Most Popular · Holidays 2026", t2_name: "Complete Holiday Edition", t2_note: "One-time purchase · Pay what you want from $7.50 (excl. VAT)", t2_cta: "Get on itch.io",
-        t3_name: "Atelier Commercial License", t3_note: "One-time purchase · Unlimited client vouchers (excl. VAT)", t3_cta: "Get Commercial License ($30)",
+        t2_badge: "Winter Sale -25% · Holidays 2026", t2_name: "Complete Holiday Edition", t2_note: "One-time purchase · -25% until Dec 17 (-50% from Dec 17, excl. VAT)", t2_cta: "Get on itch.io ($5.62)",
+        t3_name: "Atelier Commercial License", t3_note: "One-time purchase · Unlimited client vouchers (-25% Winter Sale, excl. VAT)", t3_cta: "Get Commercial License ($22.50)",
         t1: ["Instant browser & offline HTML access", "2 unlocked collections + live preview of all 6 Pro collections", "Real scannable offline QR code included", "Preview exports with subtle demo watermark"],
         t2: ["Standalone offline HTML/JS studio v1.1 (Win/Mac/Linux)", "All 8 art collections at 300 DPI with zero watermark", "Scannable offline QR code (front & matching back)", "A4 & US Letter print sheets with crop marks", "Matching fold envelope + 6 gift tags sheet"],
         t3: ["Everything in Complete Holiday Edition v1.1 (8 collections)", "Custom brand logo upload + shop contact footer line", "Quick +1 voucher serial numbering & booking QR code", "Perpetual Commercial License Certificate (EN/FR)", "Built for restaurants, spas, boutiques, artisans & photographers"],
-        tbl_badge: "New · Studio #2 + Holiday Duo Bundle",
+        tbl_badge: "Studio #2 + Holiday Duo Bundle (-25% Winter Sale)",
         tbl_h2: "Solstice Table & Holiday Studio — Menus, Place Cards & Wine Labels",
         tbl_lead: "Style your entire Christmas Eve or New Year's Eve table in 2 minutes, 100% offline: 4 art-grade 300 DPI themes, 2-up A5 menus, 6 folded double-sided tent place cards auto-generated from your guest list, and 4 matching bottle labels.",
-        tbl_cta: "Try Free Live Demo", tbl_buy: "Get Table Studio ($7.50)", duo_buy: "Holiday Duo — Both Studios ($14.90)",
-        cal_badge: "New · Studio #3 + Complete 3-Studio Collection",
+        tbl_cta: "Try Free Live Demo", tbl_buy: "Get Table Studio ($5.62 -25%)", duo_buy: "Holiday Duo — Both Studios ($11.17 -25%)",
+        cal_badge: "Studio #3 + Complete 3-Studio Collection (-25% Winter Sale)",
         cal_h2: "Solstice 2027 Calendar Studio — Printable Art Wall Calendar & Moon Phases",
         cal_lead: "Craft your custom 2027 art wall calendar in 30 seconds (Full-Year 12-Month Poster + 12 Detailed Monthly Pages), 100% offline: 4 curated 300 DPI art themes (Celestial Solstice, Winter Botanical, Art Deco Centenary, Indigo Woodblock), built-in astronomical 2027 moon phases & solstices, and golden personal birthday/milestone highlights.",
-        cal_cta: "Try 2027 Calendar (Free)", cal_buy: "Get 2027 Calendar ($8.50)", col_buy: "Complete 3-Studio Suite ($19.90)",
+        cal_cta: "Try 2027 Calendar (Free)", cal_buy: "Get 2027 Calendar ($6.37 -25%)", col_buy: "Complete 3-Studio Suite ($14.92 -25%)",
         rpg_badge: "LIVE · Studio #4 for TTRPG & VTT v1.1 (Winter Sale -25% → $4.87)",
         rpg_h2: "Solstice Tabletop Prop & Handout Studio v1.1 — 300 DPI RPG Handouts & 1920s Wires",
         rpg_lead: "Craft tabletop RPG props in 30 seconds for print (A4/US Letter) or VTT (Foundry, Roll20, Owlbear): 6 curated 300 DPI themes + 1920s Auto-STOP Telegraph Mode, vector wax seals, ink stamps, and an offline secret player QR clue engine.",
