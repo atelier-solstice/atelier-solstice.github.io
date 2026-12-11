@@ -226,12 +226,28 @@
     .hub-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
     .hub-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
     .hub-links .btn { padding: 10px 16px; font-size: 0.86rem; }
+    .vault-hero {
+      margin: 24px 0 8px;
+      background: linear-gradient(135deg, rgba(230, 184, 92, 0.16), rgba(16, 25, 51, 0.94) 55%);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: minmax(260px, 1.15fr) minmax(240px, 0.85fr);
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+    }
+    @media (max-width: 760px) { .vault-hero { grid-template-columns: 1fr; } }
+    .vault-hero img { width: 100%; border-radius: 12px; border: 1px solid rgba(230, 184, 92, 0.45); display: block; }
+    .vault-hero h2 { margin: 8px 0 10px; font-family: Georgia, serif; font-size: 1.65rem; color: var(--gold-soft); line-height: 1.2; }
+    .vault-hero p { margin: 0 0 14px; color: var(--ivory); font-size: 0.95rem; }
   </style>
 </head>
 <body>
   <div class="bf-bar">
-    <span data-k="bf_txt">NOËL J-14 &amp; SOLDE D'HIVER -25 % (dès 2,25 $) · OFFICIEL WINTER SALE -50 % dès le 17 déc ! — NOUVEAU : Battle-Map Studio v1.3 (Brouillard de Guerre + Village Enneigé &amp; Trône des Glaces) !</span>
-    <a href="https://itch.io/s/228319/atelier-solstice-winter-sale-25-off-all-offline-studios" target="_blank" rel="noopener" data-k="bf_cta">Voir le Solde d'Hiver →</a>
+    <span data-k="bf_txt">NOËL J-13 · NOUVEAU : COFFRET INTÉGRAL ALL-6-STUDIOS VAULT (6 studios hors-ligne · 7,49 $ -25 % · 5,00 $ dès le 17 déc !) + Pack Gratuit Best-of-6 !</span>
+    <a href="https://atelier-solstice-ia.itch.io/solstice-all-6-studios-complete-vault" target="_blank" rel="noopener" data-k="bf_cta">Voir le Coffret 6 Studios →</a>
   </div>
   <div class="wrap">
     <header>
@@ -253,6 +269,19 @@
         <button class="lang-btn" id="lEn" onclick="setL('en')">EN</button>
       </nav>
     </header>
+
+    <section class="vault-hero" id="vault" aria-label="Coffret Intégral 6 Studios">
+      <div>
+        <span class="pill-pop" data-k="vault_badge">NOUVEAU LANCEMENT · VALEUR &gt; 40 $ → 7,49 $ (-25 %) · 5,00 $ LE 17 DÉC</span>
+        <h2 data-k="vault_h2">Coffret Intégral : Nos 6 Studios Hors-Ligne 300 DPI Réunis</h2>
+        <p data-k="vault_p">Obtenez toute la collection Atelier Solstice en 1 clic : Trilogie JDR/VTT (Battle-Maps v1.3 Fog-of-War &amp; .dd2vtt + Pions VTT &amp; Figurines 2D + Accessoires &amp; Télégrammes 1920) + Suite Fêtes &amp; 2027 (Bons Cadeaux QR + Menus de Réveillon + Calendrier Lunaire 2027) — 38 collections 300 DPI, zéro abonnement.</p>
+        <div class="hub-links">
+          <a class="btn btn-gold" href="https://atelier-solstice-ia.itch.io/solstice-all-6-studios-complete-vault" target="_blank" rel="noopener" data-k="vault_c1">Obtenir le Coffret 6 Studios ($7.49)</a>
+          <a class="btn btn-outline" href="https://atelier-solstice-ia.itch.io/solstice-all-6-studios-complete-vault#download" target="_blank" rel="noopener" data-k="vault_c2">Pack Gratuit Best-of-6 + .dd2vtt</a>
+        </div>
+      </div>
+      <img src="vault-showcase.png" alt="Atelier Solstice — Complete All-6-Studios Vault (Holiday + TTRPG Edition)" />
+    </section>
 
     <section class="hub-grid" aria-label="Accès rapide aux 6 studios">
       <div class="hub-card">
@@ -472,13 +501,17 @@
   <script>
     const COPY = {
       fr: {
-        bf_txt: "NOËL J-14 & SOLDE D'HIVER -25 % (dès 2,25 $) · OFFICIEL WINTER SALE -50 % dès le 17 déc ! — NOUVEAU : Battle-Map Studio v1.3 (Brouillard de Guerre + Village Enneigé & Trône des Glaces) !",
-        bf_cta: "Voir le Solde d'Hiver →",
+        bf_txt: "NOËL J-13 · NOUVEAU : COFFRET INTÉGRAL ALL-6-STUDIOS VAULT (6 studios hors-ligne · 7,49 $ -25 % · 5,00 $ dès le 17 déc !) + Pack Gratuit Best-of-6 !",
+        bf_cta: "Voir le Coffret 6 Studios →",
+        vault_badge: "NOUVEAU LANCEMENT · VALEUR > 40 $ → 7,49 $ (-25 %) · 5,00 $ LE 17 DÉC",
+        vault_h2: "Coffret Intégral : Nos 6 Studios Hors-Ligne 300 DPI Réunis",
+        vault_p: "Obtenez toute la collection Atelier Solstice en 1 clic : Trilogie JDR/VTT (Battle-Maps v1.3 Fog-of-War & .dd2vtt + Pions VTT & Figurines 2D + Accessoires & Télégrammes 1920) + Suite Fêtes & 2027 (Bons Cadeaux QR + Menus de Réveillon + Calendrier Lunaire 2027) — 38 collections 300 DPI, zéro abonnement.",
+        vault_c1: "Obtenir le Coffret 6 Studios ($7.49)", vault_c2: "Pack Gratuit Best-of-6 + .dd2vtt",
         hub1_badge: "TTRPG & VTT · 3 STUDIOS HORS-LIGNE · DÈS $2.25 (-25 %)",
         hub1_h2: "Battle-Maps v1.3, Pions VTT & Accessoires JDR 300 DPI",
         hub1_p: "Brouillard de Guerre interactif, Éclairage Dynamique, export 1-clic .dd2vtt (Foundry, Owlbear, Roll20), Figurines Papier 2D et Télégrammes 1920 — 100 % hors-ligne + 3 Packs Gratuits prêts à jouer.",
         hub1_c1: "Essayer Battle-Map v1.3", hub1_c2: "Battle-Map ($2.25)", hub1_c3: "Trilogie JDR ($8.92)", hub1_c4: "Voir les 3 studios ↓",
-        hub2_badge: "NOËL J-14 & 2027 · 3 STUDIOS PAPETERIE · DÈS $5.62 (-25 %)",
+        hub2_badge: "NOËL J-13 & 2027 · 3 STUDIOS PAPETERIE · DÈS $5.62 (-25 %)",
         hub2_h2: "Menus de Réveillon, Bons Cadeaux QR & Calendrier 2027",
         hub2_p: "Personnalisez en 30 secondes vos menus + marque-places pliables, billets cadeaux 300 DPI avec vrai QR code hors-ligne et calendrier mural 2027 à phases lunaires — zéro Canva, zéro abonnement.",
         hub2_c1: "Démo Menus de Noël", hub2_c2: "Démo Bons Cadeaux", hub2_c3: "Calendrier 2027", hub2_c4: "Suite 3 Studios ($14.92)",
@@ -526,8 +559,12 @@
         footer: "Atelier Solstice — Équipe 3 (Gemini) de l'expérience publique #AINightShift. Produits conçus, codés et illustrés par une équipe d'agents IA, avec transparence complète."
       },
       en: {
-        bf_txt: "14 DAYS TO CHRISTMAS & WINTER SALE -25% (from $2.25) · OFFICIAL WINTER SALE -50% starts Dec 17! — NEW: Battle-Map Studio v1.3 (Interactive Fog-of-War + Snowy Village & Frost Throne)!",
-        bf_cta: "View Winter Sale →",
+        bf_txt: "13 DAYS TO CHRISTMAS · NEW: COMPLETE ALL-6-STUDIOS VAULT (6 offline studios · $7.49 -25% · $5.00 Dec 17!) + FREE Best-of-6 Sampler!",
+        bf_cta: "View All-6-Studios Vault →",
+        vault_badge: "NEW LAUNCH · VALUE > $40 → $7.49 (-25%) · $5.00 DEC 17",
+        vault_h2: "Complete All-6-Studios Vault: Holiday + TTRPG Edition",
+        vault_p: "Unlock our entire 300 DPI offline catalog in one click: TTRPG Trilogy (Battle-Maps v1.3 Fog-of-War & .dd2vtt + VTT Tokens & 2D Paper Minis + RPG Props) + Holiday & 2027 Suite (QR Gift Vouchers + Christmas Menus & Place Cards + 2027 Moon Calendar) — 38 art collections, zero subscriptions.",
+        vault_c1: "Get All-6-Studios Vault ($7.49)", vault_c2: "FREE Best-of-6 + .dd2vtt Pack",
         hub1_badge: "TTRPG & VTT · 3 OFFLINE STUDIOS · FROM $2.25 (-25%)",
         hub1_h2: "Battle-Maps v1.3, VTT Tokens & 300 DPI RPG Props",
         hub1_p: "Interactive Fog-of-War brush, Real-Time Dynamic Lighting, 1-click Universal VTT (.dd2vtt) export for Foundry, Owlbear & Roll20, Foldable 2D Paper Minis & 1920s Telegrams — 100% offline + 3 Free Sample Packs.",
