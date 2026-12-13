@@ -160,7 +160,7 @@
       </div>
     </div>
     <div class="header-actions">
-      <span class="badge-ed" id="edBadge">Free Discovery Edition v1.3</span>
+      <span class="badge-ed" id="edBadge">Free Discovery Edition v1.4</span>
       <button class="pill-btn active" id="btnEn" onclick="setLang('en')">EN</button>
       <button class="pill-btn" id="btnFr" onclick="setLang('fr')">FR</button>
     </div>
@@ -171,8 +171,20 @@
       <div class="sec-title" data-k="sec1">1. Painted Battle-Map Terrain (6)</div>
       <div class="theme-grid" id="themeGrid"></div>
 
-      <div class="sec-title" data-k="sec_pre">Instant 1-Click Encounters</div>
+      <div class="sec-title" data-k="sec_pre">Instant 1-Click Encounters &amp; Randomizer</div>
+      <button class="btn btn-primary" style="width:100%;padding:8px 10px;font-size:0.8rem;" onclick="randomizeEncounter()" data-k="b_rand">Randomize Encounter (1-Click · v1.4)</button>
       <div class="presets" id="presetsRow"></div>
+
+      <div class="sec-title" data-k="sec_dice">Solo VTT / GM Dice &amp; Oracle (v1.4)</div>
+      <div class="mini-actions" style="flex-wrap:wrap;">
+        <button class="mini-btn" onclick="rollDie(20)">d20</button>
+        <button class="mini-btn" onclick="rollDie(12)">d12</button>
+        <button class="mini-btn" onclick="rollDie(10)">d10</button>
+        <button class="mini-btn" onclick="rollDie(8)">d8</button>
+        <button class="mini-btn" onclick="rollDie(6)">d6</button>
+        <button class="mini-btn" onclick="rollOracle()" style="border-color:rgba(230,184,92,0.55);color:var(--gold-light);" data-k="b_oracle">Oracle</button>
+      </div>
+      <div id="diceResult" style="font-size:0.77rem;color:var(--gold-light);background:rgba(8,14,30,0.82);border:1px solid rgba(230,184,92,0.28);border-radius:8px;padding:6px 10px;min-height:28px;">Ready — roll a die or ask the Solo Oracle.</div>
 
       <div class="sec-title" data-k="sec2">2. Click-to-Stamp Props &amp; Hazards</div>
       <div class="stamp-grid" id="stampGrid"></div>
@@ -197,6 +209,21 @@
             <option value="off">Clean Map (Export Ready)</option>
             <option value="on">Preview .dd2vtt Walls &amp; Lights</option>
           </select>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label data-k="l_weather">Weather FX (NEW v1.4)</label>
+          <select id="inWeather">
+            <option value="none">Clear (No Weather FX)</option>
+            <option value="snow" selected>Solstice Snowfall</option>
+            <option value="embers">Volcanic Embers &amp; Ash</option>
+            <option value="rain">Mystic Storm / Spores</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-k="l_wseed">Refresh Weather</label>
+          <button class="mini-btn" style="height:32px;" onclick="weatherSeed = Math.floor(Math.random()*99999); render();" data-k="b_wseed">Shuffle FX</button>
         </div>
       </div>
       <div class="row-2">
@@ -782,48 +809,52 @@
 
     const COPY = {
       en: {
-        sub: "Atelier Solstice · Offline 300 DPI VTT, Dynamic Lighting, Fog-of-War & .dd2vtt Builder",
-        ed: "Free Discovery Edition v1.3",
-        sec1: "1. Painted Battle-Map Terrain (8)", sec_pre: "Instant 1-Click Encounters (8)",
-        sec2: "2. Click-to-Stamp Props & Hazards (22)", sec3: "3. Lighting, Fog-of-War, Grid & Paper", sec4: "4. GM Encounter Key & QR Clue",
+        sub: "Atelier Solstice · Offline 300 DPI VTT, Randomizer, Weather FX, Fog-of-War & .dd2vtt",
+        ed: "Free Discovery Edition v1.4",
+        sec1: "1. Painted Battle-Map Terrain (8)", sec_pre: "Instant 1-Click Encounters & Randomizer",
+        b_rand: "Randomize Encounter (1-Click · NEW v1.4)", sec_dice: "Solo VTT / GM Dice & Oracle (v1.4)", b_oracle: "Oracle",
+        l_weather: "Weather FX (NEW v1.4)", l_wseed: "Atmosphere Seed", b_wseed: "Shuffle FX",
+        sec2: "2. Click-to-Stamp Props & Hazards (22)", sec3: "3. Lighting, Weather, Fog-of-War & Grid", sec4: "4. GM Encounter Key & QR Clue",
         b_undo: "Undo Stamp", b_clear: "Clear Map",
         l_light: "Dynamic Lighting (v1.2)", l_vttov: "VTT Walls & Lights (.dd2vtt)",
-        l_fog: "Fog-of-War Brush (NEW v1.3)", l_fogr: "Fog Brush Radius",
+        l_fog: "Fog-of-War Brush (v1.3)", l_fogr: "Fog Brush Radius",
         b_fogfill: "Cover in Fog", b_foghero: "Reveal Heroes", b_fogclr: "Clear Fog",
         l_grid: "Grid Overlay", l_gcol: "Grid Color & Coords", l_paper: "Print Poster Paper", l_tile: "Print Tile View",
         l_title: "Encounter Title", l_notes: "GM Room Notes (shown on GM Key Card)", l_qr: "Offline QR Code (Ambient Music or Secret GM Clue)",
         t_vtt: "Interactive VTT Map (16×12 · 2400×1800)", t_tile: "1-Inch Print Poster Tile (2×2 A4/Letter)", t_key: "GM Encounter Key Card + QR",
         b_dl: "Download Current PNG (300 DPI)", b_dd2vtt: IS_DEMO ? "Export .dd2vtt (Pro · $2.25)" : "Export Universal VTT (.dd2vtt)", b_vtt: "Export HD VTT (150px/sq)", b_r20: "Export Roll20 (70px/sq)", b_tiles: "Export All 4 Print Tiles (1-Inch)", b_print: "Print Current Sheet",
-        hint_vtt: "Click to stamp props · Right-click to erase · NEW v1.3: Paintable Fog-of-War Brush + Snowy Village & Frost Throne + .dd2vtt!",
+        hint_vtt: "Click to stamp · Right-click to erase · NEW v1.4: 1-Click Random Encounter Generator, Snow/Ember Weather FX & Solo VTT Dice/Oracle!",
         hint_fog: "FOG-OF-WAR BRUSH ACTIVE: Click & drag across the map to reveal or hide explored rooms in real time!",
         hint_other: "Switch back to Interactive VTT Map tab to place stamps or paint Fog-of-War on the 16×12 tactical grid.",
-        demo_txt: "Free Discovery Edition v1.3 (4 unlocked terrains incl. Solstice Village + Fog-of-War & Dynamic Lighting). Unlock all 8 terrains + .dd2vtt ($2.25 Winter Sale):",
-        demo_pro: "Live preview of Pro terrain « {name} ». Unlock all 8 terrains watermark-free + 1-click .dd2vtt export ($2.25 Winter Sale):",
+        demo_txt: "Free Discovery Edition v1.4 (4 unlocked terrains + Randomizer + Weather FX + Fog-of-War). Unlock all 8 terrains + .dd2vtt ($2.25 · $1.50 Dec 17):",
+        demo_pro: "Live preview of Pro terrain « {name} ». Unlock all 8 terrains watermark-free + 1-click .dd2vtt export ($2.25 · $1.50 Dec 17):",
         demo_link: "Unlock All 8 Terrains + .dd2vtt ($2.25) →",
         qr_lbl: "SCAN GM CLUE",
-        status: "v1.3 · 8 Terrains · Interactive Fog-of-War · Dynamic Lighting · Universal VTT (.dd2vtt) · 2400×1800 & Roll20 · 1-Inch Print Tiles"
+        status: "v1.4 · 1-Click Randomizer · Weather FX · Solo Dice/Oracle · Fog-of-War · Dynamic Lighting · .dd2vtt · 2400×1800 & 1-Inch Tiles"
       },
       fr: {
-        sub: "Atelier Solstice · Studio Hors-Ligne 300 DPI VTT, Brouillard de Guerre & Export .dd2vtt",
-        ed: "Édition Découverte Gratuite v1.3",
-        sec1: "1. Terrain Battle-Map Peint (8)", sec_pre: "Rencontres Prêtes en 1 Clic (8)",
-        sec2: "2. Tampons Décors & Ennemis (22)", sec3: "3. Lumières, Brouillard de Guerre & Grille", sec4: "4. Fiche MJ & QR Code Secret",
+        sub: "Atelier Solstice · Studio Hors-Ligne 300 DPI VTT, Générateur Aléatoire, Météo & .dd2vtt",
+        ed: "Édition Découverte Gratuite v1.4",
+        sec1: "1. Terrain Battle-Map Peint (8)", sec_pre: "Rencontres 1 Clic & Générateur Aléatoire",
+        b_rand: "Générer Rencontre Aléatoire (1 Clic · v1.4)", sec_dice: "Dés Solo VTT / MJ & Oracle (v1.4)", b_oracle: "Oracle",
+        l_weather: "Effets Météo (NEW v1.4)", l_wseed: "Variation Météo", b_wseed: "Mélanger FX",
+        sec2: "2. Tampons Décors & Ennemis (22)", sec3: "3. Lumières, Météo, Brouillard & Grille", sec4: "4. Fiche MJ & QR Code Secret",
         b_undo: "Annuler Tampon", b_clear: "Effacer Tout",
         l_light: "Éclairage Dynamique (v1.2)", l_vttov: "Murs & Lumières (.dd2vtt)",
-        l_fog: "Brouillard de Guerre (NEW v1.3)", l_fogr: "Taille du Pinceau",
+        l_fog: "Brouillard de Guerre (v1.3)", l_fogr: "Taille du Pinceau",
         b_fogfill: "Masquer Carte", b_foghero: "Révéler Héros", b_fogclr: "Lever Brouillard",
         l_grid: "Grille Tactique", l_gcol: "Couleur & Coordonnées", l_paper: "Format Poster 2×2", l_tile: "Tuile à Afficher",
         l_title: "Titre de la Rencontre", l_notes: "Notes de Salle MJ (sur la Fiche MJ)", l_qr: "QR Code Hors-Ligne (Musique ou Indice MJ)",
         t_vtt: "Carte VTT Interactive (16×12 · 2400×1800)", t_tile: "Tuile Poster 1 Pouce (2×2 A4/Letter)", t_key: "Fiche Rencontre MJ + QR",
         b_dl: "Télécharger Vue Actuelle (PNG 300 DPI)", b_dd2vtt: IS_DEMO ? "Export .dd2vtt (Pro · 2,25 $)" : "Exporter Universal VTT (.dd2vtt)", b_vtt: "Exporter VTT HD (150px/case)", b_r20: "Exporter Roll20 (70px/case)", b_tiles: "Exporter les 4 Tuiles 1 Pouce", b_print: "Imprimer la Feuille",
-        hint_vtt: "Cliquez pour poser un décor · Clic droit pour effacer · NOUVEAU v1.3 : Brouillard de Guerre au pinceau + Village & Trône des Glaces !",
+        hint_vtt: "Cliquez pour poser un décor · Clic droit pour effacer · NOUVEAU v1.4 : Générateur Aléatoire 1 Clic, Neige/Braises & Dés Solo/Oracle !",
         hint_fog: "PINCEAU BROUILLARD ACTIF : Cliquez-glissez sur la carte pour révéler ou masquer les salles explorées !",
         hint_other: "Revenez sur l'onglet Carte VTT Interactive pour poser des décors ou peindre le Brouillard de Guerre.",
-        demo_txt: "Édition Découverte v1.3 (4 terrains dont Village du Solstice + Brouillard de Guerre & Éclairage Dynamique). Débloquez les 8 terrains + .dd2vtt (2,25 $) :",
-        demo_pro: "Aperçu du terrain Pro « {name} ». Débloquez les 8 terrains sans filigrane + export .dd2vtt (2,25 $) :",
+        demo_txt: "Édition Découverte v1.4 (4 terrains + Générateur 1 Clic + Météo + Brouillard). Débloquez les 8 terrains + .dd2vtt (2,25 $ · 1,50 $ le 17 déc) :",
+        demo_pro: "Aperçu du terrain Pro « {name} ». Débloquez les 8 terrains sans filigrane + export .dd2vtt (2,25 $ · 1,50 $ le 17 déc) :",
         demo_link: "Débloquer les 8 Terrains + .dd2vtt (2,25 $) →",
         qr_lbl: "INDICE SECRET MJ",
-        status: "v1.3 · 8 Terrains · Brouillard de Guerre · Éclairage Dynamique · Universal VTT (.dd2vtt) · 2400×1800 & Roll20 · 4 Tuiles"
+        status: "v1.4 · Générateur 1 Clic · Météo FX · Dés Solo/Oracle · Brouillard de Guerre · Éclairage Dynamique · .dd2vtt · 4 Tuiles"
       }
     };
 
@@ -840,6 +871,142 @@
     const fogCtx = fogCanvas.getContext("2d");
     let fogActive = false;
     let isPaintingFog = false;
+    let weatherSeed = 202612;
+
+    // v1.4 Solo VTT / GM Dice & Oracle Roller
+    function rollDie(sides) {
+      const v = Math.floor(Math.random() * sides) + 1;
+      const el = document.getElementById("diceResult");
+      const tag = (sides === 20 && v === 20) ? " — NAT 20 CRITICAL!" : (sides === 20 && v === 1) ? " — NAT 1 FUMBLE!" : "";
+      el.textContent = `d${sides} -> ${v}${tag}`;
+    }
+    function rollOracle() {
+      const outcomes = lang === "fr"
+        ? ["Oui, et... (avantage inattendu !)", "Oui (clair et direct)", "Oui, mais... (coût ou complication)", "Non, mais... (indice ou échappatoire)", "Non (obstacle ferme)", "Non, et... (événement imprévu !)"]
+        : ["Yes, and... (unexpected advantage!)", "Yes (clear outcome)", "Yes, but... (cost or twist)", "No, but... (new clue or opening)", "No (firm obstacle)", "No, and... (escalating twist!)"];
+      const pick = outcomes[Math.floor(Math.random() * outcomes.length)];
+      document.getElementById("diceResult").textContent = (lang === "fr" ? "Oracle Solo : " : "Solo Oracle: ") + pick;
+    }
+
+    // v1.4 1-Click Procedural Encounter Generator
+    function randomizeEncounter() {
+      const used = new Set();
+      const items = [];
+      const put = (c, r, t) => {
+        const k = c + "," + r;
+        if (c < 0 || c >= COLS || r < 0 || r >= ROWS || used.has(k)) return false;
+        used.add(k);
+        items.push({ c, r, t });
+        return true;
+      };
+      const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+      const tid = curTerrain.id;
+      const isSnow = (tid === "village" || tid === "frostthrone" || tid === "frozen" || tid === "frost");
+      const isFire = (tid === "lava");
+      const isIndoors = (tid === "dungeon" || tid === "manor" || tid === "tavern");
+
+      // Match atmospheric weather automatically
+      document.getElementById("inWeather").value = isSnow ? "snow" : isFire ? "embers" : (tid === "manor" ? "rain" : "none");
+      weatherSeed = Math.floor(Math.random() * 99999);
+
+      // Place 3 heroes on west or south entry
+      const startRow = ri(3, 8);
+      put(ri(1, 2), startRow, "hero");
+      put(ri(2, 3), Math.max(1, startRow - 1), "hero");
+      put(ri(2, 3), Math.min(10, startRow + 1), "hero");
+
+      // Place tactical cover / walls / pillars
+      const coverType = tid === "village" || tid === "frost" ? "pine" : (tid === "tavern" || tid === "manor" ? "table" : "pillar");
+      for (let i = 0; i < ri(4, 6); i++) put(ri(3, 12), ri(1, 10), coverType);
+      if (isIndoors || tid === "lava") {
+        for (let i = 0; i < ri(3, 5); i++) put(ri(4, 13), ri(0, 1) ? 0 : 11, "wall");
+      }
+
+      // Place dynamic lights (lantern / torch / crystal / fire)
+      const lightType = tid === "village" ? "lantern" : (tid === "frozen" || tid === "frostthrone" ? "crystal" : (tid === "frost" ? "fire" : "torch"));
+      for (let i = 0; i < ri(4, 6); i++) put(ri(2, 13), ri(1, 10), lightType);
+
+      // Centerpiece objective & hazard
+      const centerTypes = tid === "frostthrone" ? ["throne", "rune"] : isSnow ? ["rune", "icepit"] : isFire ? ["altar", "portal"] : ["rune", "altar"];
+      put(ri(6, 9), ri(4, 7), centerTypes[0]);
+      put(ri(5, 11), ri(2, 9), "trap");
+      put(ri(11, 14), ri(1, 10), Math.random() > 0.5 ? "hoard" : "chest");
+      if (Math.random() > 0.35) put(14, ri(2, 9), "secret");
+
+      // Enemies & Boss
+      const bossC = ri(10, 13), bossR = ri(3, 7);
+      put(bossC, bossR, "boss");
+      for (let i = 0; i < ri(3, 5); i++) put(ri(7, 13), ri(1, 10), "enemy");
+
+      placed = items;
+
+      const adjEn = ["MIDNIGHT", "SOLSTICE", "ECLIPSED", "FROSTBOUND", "CURSED", "CRIMSON", "OBSIDIAN", "WINTER"];
+      const nounEn = ["AMBUSH", "RITUAL", "SIEGE", "RECKONING", "HOLD", "SANCTUM", "GAUNTLET", "VIGIL"];
+      const adjFr = ["EMBUSCADE", "RITUEL", "SIÈGE", "VEILLE", "ASSAUT", "PIÈGE", "SERMENT"];
+      const nounFr = ["DU SOLSTICE", "DE MINUIT", "DU GIVRE", "D'OBSIDIENNE", "DE L'ÉCLIPSE", "DES RUNES"];
+      const twistsEn = [
+        "1. Dynamic Lights: Snuffing 2 lights drops the Boss shield (-2 AC).",
+        "2. Tactical Cover: Flipping cover or pillars grants half cover (+2 AC).",
+        "3. Hidden Loot: East chest holds 180 gp & a Solstice Relic Key (DC 14)."
+      ];
+      const twistsFr = [
+        "1. Lumières Dynamiques : Éteindre 2 sources affaiblit le Boss (-2 CA).",
+        "2. Couverture Tactique : Les piliers/obstacles offrent un abri partiel (+2 CA).",
+        "3. Butin Caché : Le coffre Est renferme 180 po et une Clef du Solstice (DD 14)."
+      ];
+      const qrEn = ["GM SECRET: A hidden lever opens the secret portal on round 3.", "SOLO TWIST: The Boss offers a truce if brought below 30% HP.", "CLUE: Examine the central rune to reveal the vault password."];
+      const qrFr = ["SECRET MJ : Un levier caché ouvre le passage secret au tour 3.", "SOLO : Le Boss propose une trêve sous 30 % PV.", "INDICE : La rune centrale révèle le mot de passe du caveau."];
+
+      if (lang === "fr") {
+        document.getElementById("inTitle").value = adjFr[ri(0, adjFr.length-1)] + " " + nounFr[ri(0, nounFr.length-1)];
+        document.getElementById("inNotes").value = twistsFr.join("\n");
+        document.getElementById("inQr").value = qrFr[ri(0, qrFr.length-1)];
+      } else {
+        document.getElementById("inTitle").value = adjEn[ri(0, adjEn.length-1)] + " " + nounEn[ri(0, nounEn.length-1)];
+        document.getElementById("inNotes").value = twistsEn.join("\n");
+        document.getElementById("inQr").value = qrEn[ri(0, qrEn.length-1)];
+      }
+      clearFogAll();
+      render();
+    }
+
+    function drawWeatherFx(ctx, W, H) {
+      const wMode = document.getElementById("inWeather").value;
+      if (wMode === "none") return;
+      let s = weatherSeed || 202612;
+      const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+      ctx.save();
+      if (wMode === "snow") {
+        // Subtle frosty corner vignette + crisp layered snowflakes
+        const vig = ctx.createRadialGradient(W/2, H/2, W*0.32, W/2, H/2, W*0.72);
+        vig.addColorStop(0, "rgba(180,225,255,0)");
+        vig.addColorStop(1, "rgba(160,215,255,0.16)");
+        ctx.fillStyle = vig; ctx.fillRect(0, 0, W, H);
+        for (let i = 0; i < 165; i++) {
+          const px = rnd() * W, py = rnd() * H;
+          const r = (1.6 + rnd() * 4.4) * (W / 1600);
+          ctx.fillStyle = `rgba(240,248,255,${(0.42 + rnd() * 0.5).toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (wMode === "embers") {
+        for (let i = 0; i < 110; i++) {
+          const px = rnd() * W, py = rnd() * H;
+          const r = (1.5 + rnd() * 4.0) * (W / 1600);
+          const col = rnd() > 0.4 ? "255,140,40" : "255,215,90";
+          ctx.fillStyle = `rgba(${col},${(0.45 + rnd() * 0.5).toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (wMode === "rain") {
+        ctx.strokeStyle = "rgba(165, 210, 255, 0.34)";
+        ctx.lineWidth = Math.max(1.2, 1.8 * (W / 1600));
+        for (let i = 0; i < 120; i++) {
+          const px = rnd() * W, py = rnd() * H;
+          const len = (18 + rnd() * 26) * (W / 1600);
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - len * 0.35, py + len); ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
 
     function fillFogAll() {
       fogActive = true;
@@ -1288,6 +1455,11 @@
         ctx.restore();
       }
 
+      // v1.4 Weather & Atmosphere FX Overlay
+      if (!window.__SUPPRESS_WEATHER) {
+        drawWeatherFx(ctx, W, H);
+      }
+
       // v1.3 Interactive Fog-of-War Overlay
       if (fogActive && !window.__SUPPRESS_FOG) {
         ctx.drawImage(fogCanvas, 0, 0, W, H);
@@ -1623,7 +1795,7 @@
       setTimeout(() => window.print(), 200);
     }
 
-    ["inLight", "inVttOverlay", "inFogMode", "inFogRadius", "inGrid", "inGridStyle", "inPaper", "inTile", "inTitle", "inNotes", "inQr"].forEach(id => {
+    ["inLight", "inVttOverlay", "inWeather", "inFogMode", "inFogRadius", "inGrid", "inGridStyle", "inPaper", "inTile", "inTitle", "inNotes", "inQr"].forEach(id => {
       const el = document.getElementById(id);
       el.addEventListener("input", render);
       el.addEventListener("change", render);
